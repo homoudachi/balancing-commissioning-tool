@@ -4,59 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Airflow Balancing Tool — Index Method</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:       #0f1117;
-  --surface:  #181c27;
-  --surface2: #1e2330;
-  --border:   #2a2f3f;
-  --border2:  #3a3f52;
-  --text:     #e8eaf0;
-  --dim:      #8890a8;
-  --muted:    #555e78;
-  --accent:   #3b82f6;
-  --adim:     #1a3464;
-  --warn:     #f59e0b;
-  --wdim:     #3d2e0a;
-  --ok:       #22c55e;
-  --okdim:    #0c2e18;
-  --danger:   #ef4444;
-  --mono:     'JetBrains Mono', monospace;
-  --sans:     'Sora', sans-serif;
-  --rh:       38px;   /* row height */
+  --bg:         #0f1117;
+  --surface:    #181c27;
+  --surface2:   #1e2330;
+  --surface3:   #252b3b;
+  --border:     #2a2f3f;
+  --border2:    #3a3f52;
+  --text:       #e8eaf0;
+  --dim:        #949cb3;
+  --muted:      #5d6682;
+  --accent:     #3b82f6;
+  --accent-hov: #2563eb;
+  --adim:       #1a3464;
+  --warn:       #f59e0b;
+  --wdim:       #3d2e0a;
+  --ok:         #22c55e;
+  --okdim:      #0c2e18;
+  --danger:     #ef4444;
+  --ddim:       #3f1313;
+  --mono:       'JetBrains Mono', monospace;
+  --sans:       'Sora', sans-serif;
+  --rh:         38px;   /* compact touch row height */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; overflow: hidden; }
 
 /* ── SHELL ── */
-.shell { display: flex; flex-direction: column; height: 100dvh; }
-body.velmode .shell { --rh: 50px; }
+.shell { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
 
 /* ── TOPBAR ── */
 .topbar {
   flex-shrink: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   padding: 0 10px;
-  height: 46px;
-  gap: 8px;
+  height: 44px;
+  gap: 6px;
 }
 .brand {
-  display: flex; align-items: center; gap: 7px;
-  font-family: var(--sans); font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 700;
   white-space: nowrap; overflow: hidden;
 }
+.brand-icon { font-size: 15px; }
 .brand-sub {
   font-family: var(--mono); font-size: 11px; font-weight: 400;
   color: var(--muted); border-left: 1px solid var(--border2);
-  padding-left: 8px; margin-left: 2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding-left: 6px; margin-left: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;
 }
-.top-actions { display: flex; gap: 5px; }
+.top-actions { display: flex; align-items: center; gap: 4px; }
 
 /* ── SETTINGS BAR ── */
 .settingsbar {
@@ -66,59 +69,67 @@ body.velmode .shell { --rh: 50px; }
   display: flex;
   align-items: center;
   gap: 0;
-  height: 40px;
+  height: 38px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .settingsbar::-webkit-scrollbar { display: none; }
 .sb-field {
   display: flex; align-items: center; gap: 5px;
-  padding: 0 10px; height: 100%;
+  padding: 0 8px; height: 100%;
   border-right: 1px solid var(--border);
   flex-shrink: 0;
 }
-.sb-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.sb-label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; font-weight: 600; }
 .sb-input {
-  background: transparent; border: none;
-  color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 500;
-  outline: none; min-width: 0;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500;
+  outline: none; padding: 2px 5px;
+  transition: border-color .15s, background .15s;
 }
-.sb-input.sys { width: 100px; }
-.sb-input.spd { width: 36px; text-align: center; }
-.sb-input.cf  { width: 42px; text-align: center; display: none; }
-.sb-input:focus { color: var(--accent); }
+.sb-input:focus { border-color: var(--accent); background: var(--surface3); }
+.sb-input.sys { width: 85px; }
+.sb-input.spd { width: 40px; text-align: center; }
+.sb-input.cf  { width: 44px; text-align: center; }
+.sb-input.duct { width: 62px; text-align: center; }
 
-/* rec speed */
+/* Recommended Speed badge */
 .rec-box {
   display: flex; flex-direction: column; justify-content: center;
-  padding: 0 10px; height: 100%; border-right: 1px solid var(--border);
-  flex-shrink: 0; gap: 0px;
+  padding: 0 8px; height: 100%; border-right: 1px solid var(--border);
+  flex-shrink: 0; gap: 0; min-width: 64px;
 }
-.rec-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.rec-val { font-size: 16px; font-weight: 700; color: var(--dim); line-height: 1; }
+.rec-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.rec-val { font-size: 13.5px; font-weight: 700; color: var(--dim); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .rec-val.changed { color: var(--warn); }
 .rec-val.ok      { color: var(--ok); }
+.rec-val.over    { color: var(--danger); }
 
-/* toggle pills (CF / Vel) */
+/* Toggle pills */
 .tg-wrap {
-  display: flex; align-items: center; gap: 6px;
-  padding: 0 10px; height: 100%; border-right: 1px solid var(--border);
-  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 8px; height: 100%; border-right: 1px solid var(--border);
+  cursor: pointer; flex-shrink: 0; user-select: none;
 }
 .tg-wrap input[type=checkbox] { display: none; }
 .pill {
-  width: 28px; height: 15px; background: var(--border2);
-  border-radius: 8px; position: relative; transition: background .15s; flex-shrink: 0;
+  width: 26px; height: 14px; background: var(--border2);
+  border-radius: 7px; position: relative; transition: background .15s; flex-shrink: 0;
 }
 .pill::after {
   content: ''; position: absolute;
-  width: 11px; height: 11px; background: var(--muted);
+  width: 10px; height: 10px; background: var(--muted);
   border-radius: 50%; top: 2px; left: 2px;
   transition: transform .15s, background .15s;
 }
 input:checked ~ .pill { background: var(--adim); }
-input:checked ~ .pill::after { transform: translateX(13px); background: var(--accent); }
-.tg-lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+input:checked ~ .pill::after { transform: translateX(12px); background: var(--accent); }
+.tg-lbl { font-size: 10.5px; color: var(--dim); white-space: nowrap; font-weight: 500; }
+
+/* velocity-only in settings */
+.vel-setting { display: none; }
+body.velmode .vel-setting { display: flex; }
 
 /* ── STATS BAR ── */
 .statsbar {
@@ -129,772 +140,1374 @@ input:checked ~ .pill::after { transform: translateX(13px); background: var(--ac
   border-bottom: 1px solid var(--border);
 }
 .stat {
-  padding: 5px 8px;
+  padding: 4px 8px;
   border-right: 1px solid var(--border);
   display: flex; flex-direction: column; gap: 1px;
 }
 .stat:last-child { border-right: none; }
-.sl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
-.sv { font-size: 14px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; font-weight: 600; }
+.sv { font-size: 13px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sv.ok   { color: var(--ok); }
 .sv.warn { color: var(--warn); }
+.sv.danger { color: var(--danger); }
 .sv.hi   { color: var(--accent); }
 
-/* ── TABLE ── */
-.table-wrap { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+/* ── SMART BALANCING ADVISOR BANNER ── */
+.advisor-bar {
+  flex-shrink: 0;
+  background: #111726;
+  border-bottom: 1px solid #1e2c4a;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+.advisor-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.advisor-badge {
+  background: #2563eb;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.advisor-text { color: #dbeafe; }
+.advisor-text strong { color: #ffffff; font-weight: 600; }
 
-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+/* ── TABLE WRAPPER & RESPONSIVE GRID ── */
+.table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg);
+}
 
-col.c-idx  { width: 26px; }
-col.c-name { width: auto; }
-col.c-req  { width: 58px; }
-col.c-duct { width: 60px; }
-col.c-vel  { width: 52px; }
-col.c-flow { width: 58px; }
-col.c-pct  { width: 62px; }
-col.c-del  { width: 28px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  min-width: 100%;
+}
 
-thead { position: sticky; top: 0; z-index: 10; background: var(--surface2); }
+/* Specific column classes and default sizing */
+.c-idx    { width: 28px; min-width: 28px; text-align: center; }
+.c-name   { width: auto; min-width: 90px; }
+.c-req    { width: 82px; min-width: 78px; }
+.c-cur    { width: 85px; min-width: 80px; }
+.c-duct   { width: 75px; min-width: 70px; }
+.c-vel    { width: 80px; min-width: 75px; }
+.c-target { width: 95px; min-width: 90px; }
+.c-pct    { width: 80px; min-width: 75px; }
+.c-del    { width: 30px; min-width: 30px; text-align: center; }
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface2);
+}
 th {
-  padding: 0 4px; height: 26px;
-  font-size: 9px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.07em; color: var(--muted);
+  padding: 5px 5px;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--muted);
   border-bottom: 1px solid var(--border2);
   border-right: 1px solid var(--border);
-  white-space: nowrap; overflow: hidden;
+  white-space: nowrap;
   text-align: right;
+  vertical-align: middle;
 }
 th.left { text-align: left; }
+th.center { text-align: center; }
 th:last-child { border-right: none; }
+th.highlight-target {
+  color: #93c5fd;
+  background: rgba(59,130,246,0.08);
+}
 
-tbody tr { border-bottom: 1px solid var(--border); height: var(--rh); }
-tbody tr.idxrow { background: rgba(59,130,246,0.07); }
-tbody tr:nth-child(even):not(.idxrow) { background: rgba(255,255,255,0.018); }
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  height: var(--rh);
+  transition: background .1s;
+}
+tbody tr.idxrow {
+  background: rgba(59,130,246,0.09) !important;
+  border-left: 3px solid var(--accent);
+}
+tbody tr:nth-child(even):not(.idxrow) { background: rgba(255,255,255,0.015); }
 tbody tr:hover { background: var(--surface2); }
 
 td {
-  padding: 0 4px; height: var(--rh);
+  padding: 2px 4px;
+  height: var(--rh);
   border-right: 1px solid var(--border);
-  vertical-align: middle; overflow: hidden;
+  vertical-align: middle;
 }
 td:last-child { border-right: none; }
 
-.idx { text-align: center; color: var(--muted); font-size: 10px; }
+.idx { text-align: center; color: var(--muted); font-size: 10.5px; font-weight: 500; }
 
 .ci {
-  background: transparent; border: none;
+  background: transparent; border: 1px solid transparent;
+  border-radius: 3px;
   color: var(--text); font-family: var(--mono);
-  width: 100%; height: 100%; outline: none; padding: 0 2px;
-  font-size: 13px;
+  width: 100%; height: 26px; outline: none; padding: 0 4px;
+  font-size: 12.5px; font-variant-numeric: tabular-nums;
+  transition: background .12s, border-color .12s;
 }
 .ci[type=number] { text-align: right; }
-.ci:focus { background: var(--adim); border-radius: 2px; }
-input[type=number]::-webkit-inner-spin-button { opacity: 0; }
+.ci.text-center { text-align: center; }
+.ci:focus { background: var(--adim); border-color: var(--accent); color: #fff; }
+.ci::placeholder { color: var(--muted); opacity: 0.7; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
 
-/* velocity-only and direct-only columns */
-body:not(.velmode) .vel-only { display: none; }
-body.velmode .direct-only { display: none; }
-.ci-sm { height: 18px; font-size: 10.5px; text-align: right; }
-.ci-sm::placeholder { color: var(--muted); }
+/* Mode-specific column visibility */
+body:not(.velmode) .vel-col { display: none !important; }
+body.velmode .direct-col { display: none !important; }
 
 /* result cells */
 .rd {
   display: block; text-align: right;
-  font-weight: 700; font-size: 13px;
+  font-weight: 700; font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
 }
-.rd.changed { color: var(--warn); }
 .rd.ok      { color: var(--ok); }
+.rd.changed { color: var(--warn); }
+.rd.danger  { color: var(--danger); }
 .rd.empty   { color: var(--muted); font-weight: 400; }
-.rd-flow    { display: block; text-align: right; font-size: 9px; color: var(--muted); font-weight: 400; line-height: 1.3; }
+
+/* Target Cell Styling */
+.target-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 2px;
+}
+.target-val {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+}
+.action-tag {
+  font-size: 8px;
+  font-weight: 600;
+  border-radius: 2px;
+  padding: 1px 3px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tag-set  { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.28); }
+.tag-ok   { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.28); }
+.tag-idx  { background: #1e3a8a; color: #dbeafe; border: 1px solid #3b82f6; }
+
 .idxtag {
-  font-size: 8px; font-weight: 700; background: var(--accent); color: #fff;
-  padding: 1px 3px; border-radius: 3px; margin-left: 3px; vertical-align: 1px;
+  display: inline-block;
+  font-size: 8px; font-weight: 700; background: var(--accent); color: #ffffff;
+  padding: 1px 3px; border-radius: 2px; margin-left: 2px; vertical-align: 1px;
   letter-spacing: 0.03em;
 }
 
-.db { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 16px;
-  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.db {
+  background: none; border: none; cursor: pointer; color: var(--muted); font-size: 16px;
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation; transition: color .12s;
+}
 .db:hover { color: var(--danger); }
 
-.empty-row td { text-align: center; color: var(--muted); font-size: 12px; padding: 32px 0; border-right: none; }
+.empty-row td {
+  text-align: center; color: var(--muted); font-size: 12px;
+  padding: 36px 0; border-right: none;
+}
 
-tfoot td { padding: 8px; background: var(--bg); border-top: 1px solid var(--border2); border-right: none; }
+tfoot td {
+  padding: 8px; background: var(--surface);
+  border-top: 1px solid var(--border2); border-right: none;
+}
 
 /* ── SUMMARY BAR ── */
 .sumbar {
   flex-shrink: 0; background: var(--surface); border-top: 1px solid var(--border);
-  padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  padding: 5px 10px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
   max-height: 110px; overflow-y: auto;
 }
-.sum-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-right: 2px; }
+.sum-lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 3px; font-weight: 700; }
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 7px; border-radius: 3px;
-  font-size: 11px; font-weight: 500; white-space: nowrap;
+  padding: 3px 6px; border-radius: 3px;
+  font-size: 10.5px; font-weight: 500; white-space: nowrap;
   border: 1px solid transparent;
 }
 .chip-fan  { background: var(--adim); border-color: #2a4a8a; color: #93c5fd; }
-.chip-idx  { background: var(--adim); border-color: #2a4a8a; color: #93c5fd; }
+.chip-idx  { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; font-weight: 600; }
 .chip-warn { background: var(--wdim); border-color: #5a3a08; color: #fcd34d; }
+.chip-alert{ background: var(--ddim); border-color: #7f1d1d; color: #fca5a5; }
 .chip-ok   { background: var(--okdim); border-color: #0d4020; color: #86efac; }
+.chip-smart{ background: #1f1b38; border-color: #6366f1; color: #c7d2fe; }
 
 /* ── BUTTONS ── */
 .btn {
-  font-family: var(--mono); font-size: 11px; font-weight: 500;
-  padding: 5px 9px; border-radius: 4px;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  padding: 4px 8px; border-radius: 4px;
   border: 1px solid var(--border2); cursor: pointer;
   background: var(--surface2); color: var(--dim);
   white-space: nowrap; touch-action: manipulation;
-  transition: color .1s, background .1s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  transition: color .12s, background .12s, border-color .12s;
 }
-.btn:active { opacity: .7; }
-.btn.p { background: var(--accent); border-color: var(--accent); color: white; }
-.btn.d { color: var(--danger); border-color: transparent; background: transparent; padding: 5px 6px; }
+.btn:hover { background: var(--surface3); color: var(--text); }
+.btn:active { transform: translateY(1px); }
+.btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.p:hover { background: var(--accent-hov); border-color: var(--accent-hov); }
+.btn.d { color: var(--danger); border-color: transparent; background: transparent; padding: 4px 6px; }
+.btn.d:hover { background: rgba(239,68,68,0.12); color: #f87171; }
+.btn.sm { padding: 2px 5px; font-size: 9.5px; }
 
-::-webkit-scrollbar { width: 4px; }
+/* ── SCROLLBARS ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .statsbar { grid-template-columns: repeat(2, 1fr); }
+  .stat { border-bottom: 1px solid var(--border); }
+  .stat:nth-child(2) { border-right: none; }
+  .topbar { height: 40px; padding: 0 6px; }
+  .brand { font-size: 12.5px; }
+  .brand-sub { display: none; }
+  .sb-field { padding: 0 5px; }
+  .tg-wrap { padding: 0 5px; }
+  .top-actions .btn { padding: 3px 5px; font-size: 9.5px; }
+  .c-name { min-width: 75px; }
+  .c-req, .c-cur, .c-vel, .c-target, .c-pct { min-width: 68px; }
+}
 
 @media print {
   body, .shell { background: white; color: black; height: auto; overflow: visible; }
-  .topbar, .top-actions, .tg-wrap, tfoot, .db, .btn { display: none !important; }
+  .topbar, .settingsbar, .advisor-bar, tfoot, .db, .btn { display: none !important; }
   .table-wrap { overflow: visible; }
   .sumbar { max-height: none; }
   th, td { color: black !important; border-color: #bbb !important; }
   .rd.changed { color: #b45309 !important; }
   .rd.ok      { color: #166534 !important; }
+  .rd.danger  { color: #b91c1c !important; }
 }
 </style>
 </head>
 <body>
 <div class="shell">
 
+  <!-- TOPBAR -->
   <div class="topbar">
     <div class="brand">
-      🌬
+      <span class="brand-icon">🌬</span>
       <span id="brandName">Airflow Balancer</span>
       <span class="brand-sub" id="brandSub">no system</span>
     </div>
     <div class="top-actions">
-      <button class="btn" onclick="exportCSV()">⬇ CSV</button>
-      <button class="btn" onclick="window.print()">⎙</button>
-      <button class="btn d" onclick="clearAll()">✕</button>
+      <button class="btn" onclick="exportCSV()" title="Export CSV Report">⬇ CSV</button>
+      <button class="btn" onclick="exportJSON()" title="Export JSON File (Save / Backup)">⬇ JSON</button>
+      <button class="btn" onclick="triggerJSONImport()" title="Import JSON File">⬆ JSON</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;" onchange="handleJSONImport(event)">
+      <button class="btn" onclick="window.print()" title="Print / PDF Report">⎙</button>
+      <button class="btn d" onclick="clearAll()" title="Clear All Rows">✕</button>
     </div>
   </div>
 
+  <!-- SETTINGS BAR -->
   <div class="settingsbar">
     <div class="sb-field">
       <span class="sb-label">System</span>
       <input class="sb-input sys" id="fanName" type="text" placeholder="AHU-01" oninput="onSysName()">
     </div>
     <div class="sb-field">
-      <span class="sb-label">Spd%</span>
+      <span class="sb-label">Fan Spd%</span>
       <input class="sb-input spd" id="fanSpeed" type="number" min="0" max="100" value="50" inputmode="numeric" oninput="recalc()">
     </div>
-    <div class="rec-box">
-      <span class="rec-label">Rec Spd</span>
+    <div class="rec-box" title="Recommended fan speed after proportional balancing to meet 100% design flow">
+      <span class="rec-label">Bal Spd</span>
       <span class="rec-val" id="recSpeed">—</span>
     </div>
-    <label class="tg-wrap" title="Velocity Mode: enter duct size + measured velocity instead of flow">
-      <input type="checkbox" id="useVel" onchange="onModeChange()">
+    <label class="tg-wrap" title="Velocity Mode: measure and balance in velocity (m/s) with duct sizes">
+      <input type="checkbox" id="useVel" onchange="onModeToggle()">
       <div class="pill"></div>
-      <span class="tg-lbl">Vel</span>
+      <span class="tg-lbl">Vel Mode</span>
     </label>
-    <label class="tg-wrap" title="Correction Factor">
-      <input type="checkbox" id="useCF" onchange="onViewChange()">
+
+    <!-- Velocity Mode Global Default Duct Setting -->
+    <div class="sb-field vel-setting" title="Default duct size for new grilles (e.g. 200 for ⌀200mm, or 300x200 for rectangular)">
+      <span class="sb-label">Def. Duct</span>
+      <input class="sb-input duct" id="defaultDuct" type="text" placeholder="200" value="200" oninput="onDefaultDuctChange()">
+      <button class="btn sm" onclick="applyDefaultDuctToAll()" title="Apply default duct size to all grilles">Apply All</button>
+    </div>
+
+    <!-- Correction Factor / Hood Factor -->
+    <label class="tg-wrap" title="Correction Factor (K-Factor)">
+      <input type="checkbox" id="useCF" onchange="onCFToggle()">
       <div class="pill"></div>
       <span class="tg-lbl">CF</span>
-      <input class="sb-input cf" id="cfVal" type="number" min="0.01" step="0.01" value="1.0" inputmode="decimal" oninput="onViewChange()">
     </label>
+    <div class="sb-field" id="cfField" style="display: none;">
+      <span class="sb-label">Factor</span>
+      <input class="sb-input cf" id="cfVal" type="number" min="0.01" max="10" step="0.01" value="1.0" inputmode="decimal" oninput="recalc()">
+    </div>
+
     <div class="sb-field" style="margin-left:auto; border-right:none; border-left:1px solid var(--border)">
-      <button class="btn p" onclick="addRow()" style="padding:5px 12px">+ Grille</button>
-      <button class="btn" onclick="sortRows()" style="margin-left:3px">↕</button>
+      <button class="btn p" onclick="addRow()">+ Grille</button>
+      <button class="btn" onclick="toggleSort()" id="sortBtn" title="Sort Grilles">↕ Sort</button>
     </div>
   </div>
 
+  <!-- STATS BAR -->
   <div class="statsbar">
     <div class="stat">
-      <span class="sl">Count</span>
+      <span class="sl">Grilles</span>
       <span class="sv hi" id="st-n">0</span>
     </div>
     <div class="stat">
-      <span class="sl" id="st-cur-lbl">Actual Flow (L/s)</span>
+      <span class="sl" id="st-cur-lbl">Total Actual Flow</span>
       <span class="sv" id="st-cur">—</span>
     </div>
     <div class="stat">
-      <span class="sl" id="st-req-lbl">Design Sum (L/s)</span>
+      <span class="sl" id="st-req-lbl">Total Design Flow</span>
       <span class="sv" id="st-req">—</span>
     </div>
     <div class="stat">
-      <span class="sl">% of Req</span>
+      <span class="sl">% of Total Design</span>
       <span class="sv" id="st-pct">—</span>
     </div>
   </div>
 
+  <!-- SMART BALANCING ADVISOR BANNER -->
+  <div class="advisor-bar" id="advisorBar">
+    <div class="advisor-content">
+      <span class="advisor-badge">Smart Guide</span>
+      <span class="advisor-text" id="advisorText">Enter Design and Measured flow to calculate proportional redistribution targets</span>
+    </div>
+  </div>
+
+  <!-- TABLE -->
   <div class="table-wrap">
-    <table>
-      <colgroup>
-        <col class="c-idx">
-        <col class="c-name">
-        <col class="c-req">
-        <col class="c-cur direct-only">
-        <col class="c-duct vel-only">
-        <col class="c-vel vel-only">
-        <col class="c-flow vel-only">
-        <col class="c-pct">
-        <col class="c-del">
-      </colgroup>
+    <table id="mainTable">
       <thead>
         <tr>
-          <th class="left">#</th>
-          <th class="left">Grille</th>
-          <th id="th-req">Req (L/s)</th>
-          <th class="direct-only" id="th-cur">Actual (L/s)</th>
-          <th class="vel-only" id="th-duct">Duct ⌀</th>
-          <th class="vel-only" id="th-vel">Vel (m/s)</th>
-          <th class="vel-only" id="th-flow">Flow (L/s)</th>
-          <th>% Design</th>
-          <th></th>
+          <th class="c-idx center">#</th>
+          <th class="c-name left">Grille</th>
+          <th class="c-req" id="th-req">Design (L/s)</th>
+          <th class="c-cur direct-col" id="th-cur">Actual (L/s)</th>
+          <th class="c-duct vel-col" id="th-duct" title="Duct diameter (e.g. 200) or Rectangular (e.g. 300x200)">Duct (mm)</th>
+          <th class="c-vel vel-col" id="th-vel">Actual (m/s)</th>
+          <th class="c-target highlight-target" id="th-target">Target Flow</th>
+          <th class="c-pct" id="th-pct">% Design</th>
+          <th class="c-del center"></th>
         </tr>
       </thead>
       <tbody id="tbody">
         <tr class="empty-row" id="emptyRow">
-          <td colspan="8">Tap + Grille to begin</td>
+          <td colspan="10">Tap <strong>+ Grille</strong> to start entering commissioning data</td>
         </tr>
       </tbody>
       <tfoot>
-        <tr><td colspan="8">
-          <button class="btn p" onclick="addRow()">+ Add Grille</button>
-        </td></tr>
+        <tr>
+          <td colspan="10">
+            <button class="btn p" onclick="addRow()">+ Add Grille</button>
+          </td>
+        </tr>
       </tfoot>
     </table>
   </div>
 
+  <!-- INDEX SUMMARY BAR -->
   <div class="sumbar" id="sumbar">
-    <span class="sum-lbl">Index</span>
-    <span class="chip chip-ok">✓ Enter data to begin</span>
+    <span class="sum-lbl">Balancing Status</span>
+    <span class="chip chip-ok">✓ Add grilles to begin</span>
   </div>
 
 </div>
+
 <script>
 let rowCount = 0;
-let rowIds = [];
+let rowsData = []; // Array of objects: { id, name, req, cur, duct, vel }
+let sortMode = 0;  // 0: default order, 1: name asc, 2: pct asc (index first)
 
 // ── UTILITIES ─────────────────────────────────────────
-function fmt(n) { return n % 1 === 0 ? n.toFixed(0) : n.toFixed(1); }
-function fmtDec(n) { return Math.round(n * 100) / 100; }
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function fmt(n) {
+  if (n === null || n === undefined || isNaN(n)) return '—';
+  return n % 1 === 0 ? n.toFixed(0) : n.toFixed(1);
+}
+function fmtDec(n) {
+  if (n === null || n === undefined || isNaN(n)) return '';
+  return Math.round(n * 100) / 100;
+}
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
-// duct string -> area in m². "300" = 300mm round diameter. "300x200" = 300x200mm rectangular.
+// Duct string parser -> area in m²
+// Supports: "200", "200mm", "⌀200", "d200", "300x200", "300*200", "300X200"
 function parseDuctArea(str) {
   if (!str) return null;
-  const s = String(str).trim().toLowerCase().replace(/[⌀ø"'\s]/g, '');
+  const s = String(str).trim().toLowerCase().replace(/[⌀ø"'\smm]/g, '');
   if (!s) return null;
-  if (s.includes('x')) {
-    const p = s.split('x').map(v => parseFloat(v));
-    if (p.length === 2 && p.every(v => !isNaN(v) && v > 0)) return (p[0] / 1000) * (p[1] / 1000);
+  if (s.includes('x') || s.includes('*')) {
+    const p = s.split(/[x*]/).map(v => parseFloat(v));
+    if (p.length === 2 && p.every(v => !isNaN(v) && v > 0)) {
+      return (p[0] / 1000) * (p[1] / 1000);
+    }
     return null;
   }
   const d = parseFloat(s);
-  if (!isNaN(d) && d > 0) { const r = d / 2000; return Math.PI * r * r; }
+  if (!isNaN(d) && d > 0) {
+    const r = d / 2000;
+    return Math.PI * r * r;
+  }
   return null;
 }
 
 // ── SYSTEM NAME ───────────────────────────────────────
 function onSysName() {
-  const v = document.getElementById('fanName').value;
+  const v = document.getElementById('fanName').value.trim();
   document.getElementById('brandSub').textContent = v || 'no system';
   saveState();
 }
 
 // ── MODE TOGGLES ───────────────────────────────────────
-function onModeChange() {
+function onModeToggle() {
   const vel = document.getElementById('useVel').checked;
   document.body.classList.toggle('velmode', vel);
-  document.getElementById('th-req').textContent = vel ? 'Req (m/s)' : 'Req (L/s)';
+  document.getElementById('th-req').textContent = vel ? 'Design (m/s)' : 'Design (L/s)';
+  document.getElementById('th-target').textContent = vel ? 'Target (m/s)' : 'Target Flow';
 
+  // Dynamically update each row's inputs based on the active mode
+  rowsData.forEach(row => updateRowInputs(row));
+  recalc();
+}
+
+function onCFToggle() {
   const useCF = document.getElementById('useCF').checked;
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
+  document.getElementById('cfField').style.display = useCF ? 'flex' : 'none';
+  recalc();
+}
 
-  rowIds.forEach(id => {
-    const reqEl = document.getElementById(`rreq-${id}`);
-    const curEl = document.getElementById(`rcur-${id}`);
-    const velEl = document.getElementById(`rvel-${id}`);
-    const ductEl = document.getElementById(`rduct-${id}`);
-    const flowEl = document.getElementById(`rflow-${id}`);
-    const rawReq = parseFloat(reqEl?.dataset.rawreq);
-    const rawCur = parseFloat(curEl?.dataset.rawcur);
-    const ductStr = ductEl?.value || '';
-    const area = parseDuctArea(ductStr);
+function onDefaultDuctChange() {
+  saveState();
+}
 
-    if (vel) {
-      // Switching to velocity mode: show m/s in req and vel inputs
-      if (!isNaN(rawReq) && rawReq > 0 && area && area > 0) {
-        const v = useCF ? rawReq / cf : rawReq;
-        reqEl.value = fmtDec(v / 1000 / area);
+function applyDefaultDuctToAll() {
+  const def = document.getElementById('defaultDuct').value.trim();
+  if (!def) return;
+  rowsData.forEach(r => {
+    r.duct = def;
+    const el = document.getElementById(`rduct-${r.id}`);
+    if (el) el.value = def;
+    const area = parseDuctArea(def);
+    if (r.vel !== null && area) {
+      r.cur = r.vel * area * 1000;
+    } else if (r.cur !== null && area) {
+      r.vel = r.cur / (1000 * area);
+    }
+    updateRowInputs(r);
+  });
+  recalc();
+}
+
+// ── CELL INPUT HANDLERS & FULL BIDIRECTIONAL SYNC ───────
+function updateRowInputs(row) {
+  const velMode = document.getElementById('useVel').checked;
+  const reqEl = document.getElementById(`rreq-${row.id}`);
+  const curEl = document.getElementById(`rcur-${row.id}`);
+  const velEl = document.getElementById(`rvel-${row.id}`);
+  const ductEl = document.getElementById(`rduct-${row.id}`);
+  const area = parseDuctArea(row.duct);
+
+  if (ductEl && row.duct !== undefined) {
+    ductEl.value = row.duct;
+  }
+
+  if (reqEl) {
+    reqEl.placeholder = velMode ? 'm/s' : 'L/s';
+    if (velMode) {
+      if (row.req !== null && !isNaN(row.req) && area && area > 0) {
+        reqEl.value = fmtDec(row.req / (1000 * area));
       } else {
         reqEl.value = '';
-      }
-      if (!isNaN(rawCur) && rawCur > 0 && area && area > 0) {
-        const v = useCF ? rawCur : rawCur * cf;
-        velEl.value = fmtDec(v / 1000 / area);
-        flowEl.textContent = fmt(v) + ' L/s';
-      } else {
-        velEl.value = '';
-        flowEl.textContent = '';
       }
     } else {
-      // Switching to direct mode: show L/s in req and cur inputs
-      if (!isNaN(rawReq) && rawReq > 0) {
-        const v = useCF ? rawReq / cf : rawReq;
-        reqEl.value = fmtDec(v);
-      } else {
-        reqEl.value = '';
-      }
-      if (!isNaN(rawCur) && rawCur > 0) {
-        const v = useCF ? rawCur : rawCur * cf;
-        curEl.value = fmtDec(v);
-      } else {
-        curEl.value = '';
-      }
+      reqEl.value = (row.req !== null && !isNaN(row.req)) ? row.req : '';
     }
-  });
-  recalc();
+  }
+
+  if (curEl) {
+    curEl.value = (row.cur !== null && !isNaN(row.cur))
+      ? row.cur
+      : ((row.vel !== null && !isNaN(row.vel) && area) ? fmt(row.vel * area * 1000) : '');
+  }
+
+  if (velEl) {
+    velEl.value = (row.vel !== null && !isNaN(row.vel))
+      ? row.vel
+      : ((row.cur !== null && !isNaN(row.cur) && area) ? fmtDec(row.cur / (1000 * area)) : '');
+  }
 }
 
-function onViewChange() {
-  const useCF = document.getElementById('useCF').checked;
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
-  const vel = document.getElementById('useVel').checked;
-
-  document.getElementById('cfVal').style.display = useCF ? 'inline-block' : 'none';
-  document.getElementById('th-req').textContent = useCF ? 'Target (Req/CF)' : (vel ? 'Req (m/s)' : 'Req (L/s)');
-
-  rowIds.forEach(id => {
-    const reqEl = document.getElementById(`rreq-${id}`);
-    const rawReq = parseFloat(reqEl.dataset.rawreq);
-    if (!isNaN(rawReq)) {
-      const v = useCF ? rawReq / cf : rawReq;
-      if (vel) {
-        const ductStr = document.getElementById(`rduct-${id}`)?.value || '';
-        const area = parseDuctArea(ductStr);
-        reqEl.value = (area && area > 0) ? fmtDec(v / 1000 / area) : '';
-      } else {
-        reqEl.value = fmtDec(v);
-      }
-    }
-
-    if (!vel) {
-      const curEl = document.getElementById(`rcur-${id}`);
-      const rawCur = parseFloat(curEl.dataset.rawcur);
-      if (!isNaN(rawCur)) {
-        const v = useCF ? rawCur : rawCur * cf;
-        curEl.value = fmtDec(v);
-      }
-    }
-  });
-  recalc();
-}
-
-// ── CELL INPUT HANDLERS ────────────────────────────────
 function onCellInput(id, field) {
-  const useCF = document.getElementById('useCF').checked;
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
-  const vel = document.getElementById('useVel').checked;
-  const valText = document.getElementById(`r${field}-${id}`)?.value;
+  const row = rowsData.find(r => r.id === id);
+  if (!row) return;
 
-  if (field === 'req') {
-    const el = document.getElementById(`rreq-${id}`);
-    if (valText === '') { el.dataset.rawreq = ''; recalc(); return; }
-    const val = parseFloat(valText);
-    if (vel) {
-      const ductStr = document.getElementById(`rduct-${id}`)?.value || '';
-      const area = parseDuctArea(ductStr);
-      if (area && area > 0) {
-        const flow = area * val * 1000;
-        el.dataset.rawreq = useCF ? (flow * cf) : flow;
-      } else { el.dataset.rawreq = ''; }
+  const el = document.getElementById(`r${field}-${id}`);
+  const val = el ? el.value.trim() : '';
+  const velMode = document.getElementById('useVel').checked;
+
+  if (field === 'name') {
+    row.name = val;
+  } else if (field === 'req') {
+    if (val === '') {
+      row.req = null;
     } else {
-      el.dataset.rawreq = useCF ? (val * cf) : val;
+      const num = parseFloat(val);
+      if (velMode) {
+        // User entered design velocity in m/s -> compute Design Flow in L/s
+        const area = parseDuctArea(row.duct);
+        if (area && area > 0 && !isNaN(num)) {
+          row.req = num * area * 1000;
+        } else {
+          row.req = null;
+        }
+      } else {
+        // User entered design flow directly in L/s
+        row.req = isNaN(num) ? null : num;
+      }
     }
   } else if (field === 'cur') {
-    const el = document.getElementById(`rcur-${id}`);
-    if (valText === '') { el.dataset.rawcur = ''; recalc(); return; }
-    const val = parseFloat(valText);
-    el.dataset.rawcur = useCF ? val : (val / cf);
-  } else if (field === 'vel') {
-    const velEl = document.getElementById(`rvel-${id}`);
-    const curEl = document.getElementById(`rcur-${id}`);
-    const flowEl = document.getElementById(`rflow-${id}`);
-    if (valText === '') {
-      curEl.dataset.rawcur = ''; flowEl.textContent = ''; recalc(); return;
-    }
-    const val = parseFloat(velEl.value);
-    const ductStr = document.getElementById(`rduct-${id}`)?.value || '';
-    const area = parseDuctArea(ductStr);
-    if (area && area > 0) {
-      const flow = area * val * 1000;
-      curEl.dataset.rawcur = useCF ? flow : (flow / cf);
-      flowEl.textContent = fmt(flow) + ' L/s';
+    if (val === '') {
+      row.cur = null;
+      row.vel = null;
     } else {
-      curEl.dataset.rawcur = ''; flowEl.textContent = '';
+      const num = parseFloat(val);
+      row.cur = isNaN(num) ? null : num;
+      const area = parseDuctArea(row.duct);
+      if (row.cur !== null && area && area > 0) {
+        row.vel = row.cur / (1000 * area);
+      }
+    }
+  } else if (field === 'duct') {
+    row.duct = val;
+    const area = parseDuctArea(row.duct);
+
+    if (velMode) {
+      const reqEl = document.getElementById(`rreq-${row.id}`);
+      if (reqEl && row.req !== null && area && area > 0) {
+        reqEl.value = fmtDec(row.req / (1000 * area));
+      }
+      if (row.vel !== null && area && area > 0) {
+        row.cur = row.vel * area * 1000;
+      }
+    } else {
+      if (row.cur !== null && area && area > 0) {
+        row.vel = row.cur / (1000 * area);
+      }
+    }
+  } else if (field === 'vel') {
+    if (val === '') {
+      row.vel = null;
+      row.cur = null;
+    } else {
+      const num = parseFloat(val);
+      row.vel = isNaN(num) ? null : num;
+      const area = parseDuctArea(row.duct);
+      if (row.vel !== null && area && area > 0) {
+        row.cur = row.vel * area * 1000;
+      }
     }
   }
+
   recalc();
 }
 
-// duct size changed in velocity mode: recompute flow and req velocity displays
-function onDuctInput(id) {
-  const vel = document.getElementById('useVel').checked;
-  if (!vel) return;
-  const ductStr = document.getElementById(`rduct-${id}`)?.value || '';
-  const velInput = document.getElementById(`rvel-${id}`);
-  const curEl = document.getElementById(`rcur-${id}`);
-  const flowEl = document.getElementById(`rflow-${id}`);
-  const reqEl = document.getElementById(`rreq-${id}`);
-  const useCF = document.getElementById('useCF').checked;
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
-  const area = parseDuctArea(ductStr);
-
-  // recompute flow from velocity (unchanged) + new duct size
-  const velVal = parseFloat(velInput?.value);
-  if (area && area > 0 && !isNaN(velVal) && velVal > 0) {
-    const flow = area * velVal * 1000;
-    curEl.dataset.rawcur = useCF ? flow : (flow / cf);
-    flowEl.textContent = fmt(flow) + ' L/s';
-  } else {
-    curEl.dataset.rawcur = '';
-    flowEl.textContent = '';
+// Keydown handler for fast tabular entry (Enter key moves down or adds row)
+function onCellKeyDown(event, id, field) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const idx = rowsData.findIndex(r => r.id === id);
+    if (idx === rowsData.length - 1) {
+      addRow();
+    } else if (idx !== -1) {
+      const nextId = rowsData[idx + 1].id;
+      const target = document.getElementById(`r${field}-${nextId}`);
+      if (target) target.focus();
+    }
   }
-
-  // recompute req velocity from rawReq + new duct size
-  const rawReq = parseFloat(reqEl?.dataset.rawreq);
-  if (area && area > 0 && !isNaN(rawReq) && rawReq > 0) {
-    const v = useCF ? rawReq / cf : rawReq;
-    reqEl.value = fmtDec(v / 1000 / area);
-  }
-  recalc();
 }
 
-// ── ADD ROW ───────────────────────────────────────────
-function addRow(name = '', rawReq = '', rawCur = '', duct = '') {
+// ── ADD / REMOVE ROWS ──────────────────────────────────
+function addRow(data = null) {
   rowCount++;
   const id = rowCount;
-  rowIds.push(id);
-  document.getElementById('emptyRow').style.display = 'none';
+  const defDuct = document.getElementById('defaultDuct')?.value.trim() || '200';
 
-  const useCF = document.getElementById('useCF').checked;
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
-  const vel = document.getElementById('useVel').checked;
+  const rowObj = {
+    id,
+    name: data ? data.name : '',
+    req:  data && data.req !== undefined && data.req !== null && data.req !== '' ? parseFloat(data.req) : null,
+    cur:  data && data.cur !== undefined && data.cur !== null && data.cur !== '' ? parseFloat(data.cur) : null,
+    duct: data && data.duct !== undefined && data.duct !== '' ? data.duct : defDuct,
+    vel:  data && data.vel !== undefined && data.vel !== null && data.vel !== '' ? parseFloat(data.vel) : null
+  };
 
-  let dispReq = '', dispCur = '', dispVel = '', dispFlow = '';
-  if (rawReq !== '') {
-    const v = useCF ? Number(rawReq) / cf : Number(rawReq);
-    dispReq = vel && duct ? (() => { const a = parseDuctArea(duct); return (a && a > 0) ? fmtDec(v / 1000 / a) : ''; })() : fmtDec(v);
+  const area = parseDuctArea(rowObj.duct);
+  if (rowObj.vel !== null && rowObj.cur === null && area && area > 0) {
+    rowObj.cur = rowObj.vel * area * 1000;
+  } else if (rowObj.cur !== null && rowObj.vel === null && area && area > 0) {
+    rowObj.vel = rowObj.cur / (1000 * area);
   }
-  if (rawCur !== '') {
-    const v = useCF ? Number(rawCur) : Number(rawCur) * cf;
-    if (vel && duct) {
-      const a = parseDuctArea(duct);
-      if (a && a > 0) { dispVel = fmtDec(v / 1000 / a); dispFlow = fmt(v) + ' L/s'; }
-    } else {
-      dispCur = fmtDec(v);
+
+  rowsData.push(rowObj);
+  renderRow(rowObj);
+  updateEmptyState();
+  renumber();
+
+  if (!data) {
+    setTimeout(() => {
+      const nameInput = document.getElementById(`rname-${id}`);
+      if (nameInput) nameInput.focus();
+    }, 30);
+  }
+
+  recalc();
+}
+
+function renderRow(row) {
+  const velMode = document.getElementById('useVel')?.checked || false;
+  const area = parseDuctArea(row.duct);
+
+  let dispReq = '';
+  if (velMode) {
+    if (row.req !== null && !isNaN(row.req) && area && area > 0) {
+      dispReq = fmtDec(row.req / (1000 * area));
+    }
+  } else {
+    if (row.req !== null && !isNaN(row.req)) {
+      dispReq = row.req;
     }
   }
 
+  const dispCur = row.cur !== null && !isNaN(row.cur) ? row.cur : '';
+  const dispVel = row.vel !== null && !isNaN(row.vel) ? row.vel : '';
+
   const tr = document.createElement('tr');
-  tr.id = 'row-' + id;
+  tr.id = 'row-' + row.id;
   tr.innerHTML = `
-    <td class="idx" id="idx-${id}">${rowIds.length}</td>
-    <td><input class="ci" id="rname-${id}" type="text" placeholder="G${rowIds.length}" value="${esc(name)}" oninput="recalc()"></td>
-    <td><input class="ci" id="rreq-${id}" data-rawreq="${rawReq}" type="number" min="0" step="any" inputmode="decimal" placeholder="L/s" value="${dispReq}" oninput="onCellInput(${id},'req')"></td>
-    <td class="direct-only"><input class="ci" id="rcur-${id}" data-rawcur="${rawCur}" type="number" min="0" step="any" inputmode="decimal" placeholder="L/s" value="${dispCur}" oninput="onCellInput(${id},'cur')"></td>
-    <td class="vel-only"><input class="ci ci-sm" id="rduct-${id}" type="text" inputmode="decimal" placeholder="300" value="${esc(duct)}" oninput="onDuctInput(${id})"></td>
-    <td class="vel-only"><input class="ci ci-sm" id="rvel-${id}" type="number" inputmode="decimal" placeholder="m/s" value="${dispVel}" oninput="onCellInput(${id},'vel')"></td>
-    <td class="vel-only"><span class="rd" id="rflow-${id}">${dispFlow}</span></td>
-    <td><span class="rd empty" id="rpct-${id}">—</span></td>
-    <td><button class="db" onclick="removeRow(${id})">×</button></td>
+    <td class="c-idx idx" id="idx-${row.id}"></td>
+    <td class="c-name">
+      <input class="ci" id="rname-${row.id}" type="text" placeholder="Grille" value="${esc(row.name)}"
+             oninput="onCellInput(${row.id},'name')" onkeydown="onCellKeyDown(event,${row.id},'name')">
+    </td>
+    <td class="c-req">
+      <input class="ci" id="rreq-${row.id}" type="number" min="0" step="any" inputmode="decimal"
+             placeholder="${velMode ? 'm/s' : 'L/s'}"
+             value="${dispReq}"
+             oninput="onCellInput(${row.id},'req')" onkeydown="onCellKeyDown(event,${row.id},'req')">
+    </td>
+    <td class="c-cur direct-col">
+      <input class="ci" id="rcur-${row.id}" type="number" min="0" step="any" inputmode="decimal" placeholder="0"
+             value="${dispCur}"
+             oninput="onCellInput(${row.id},'cur')" onkeydown="onCellKeyDown(event,${row.id},'cur')">
+    </td>
+    <td class="c-duct vel-col">
+      <input class="ci text-center" id="rduct-${row.id}" type="text" placeholder="200" value="${esc(row.duct)}"
+             title="Duct dimension: e.g. 200 for ⌀200mm, or 300x200 for rectangular"
+             oninput="onCellInput(${row.id},'duct')" onkeydown="onCellKeyDown(event,${row.id},'duct')">
+    </td>
+    <td class="c-vel vel-col">
+      <input class="ci" id="rvel-${row.id}" type="number" min="0" step="any" inputmode="decimal" placeholder="0.0"
+             value="${dispVel}"
+             oninput="onCellInput(${row.id},'vel')" onkeydown="onCellKeyDown(event,${row.id},'vel')">
+    </td>
+    <td class="c-target">
+      <div class="target-wrap" id="rtarget-${row.id}">
+        <span class="target-val">—</span>
+        <span class="action-tag">—</span>
+      </div>
+    </td>
+    <td class="c-pct">
+      <span class="rd empty" id="rpct-${row.id}">—</span>
+    </td>
+    <td class="c-del center">
+      <button class="db" onclick="removeRow(${row.id})" title="Delete Grille">×</button>
+    </td>
   `;
   document.getElementById('tbody').appendChild(tr);
-  if (!name) setTimeout(() => document.getElementById('rname-' + id)?.focus(), 30);
-  recalc();
 }
 
 function removeRow(id) {
-  rowIds = rowIds.filter(i => i !== id);
-  document.getElementById('row-' + id)?.remove();
-  if (!rowIds.length) document.getElementById('emptyRow').style.display = '';
-  renumber(); recalc();
-}
-
-function renumber() {
-  rowIds.forEach((id, i) => {
-    const el = document.getElementById('idx-' + id);
-    if (el) el.textContent = i + 1;
-    const ni = document.getElementById('rname-' + id);
-    if (ni && !ni.value) ni.placeholder = 'G' + (i + 1);
-  });
-}
-
-function clearAll() {
-  if (!confirm('Clear all data?')) return;
-  rowIds.forEach(id => document.getElementById('row-' + id)?.remove());
-  rowIds = []; rowCount = 0;
-  document.getElementById('emptyRow').style.display = '';
-  localStorage.removeItem('aft5');
+  rowsData = rowsData.filter(r => r.id !== id);
+  const el = document.getElementById('row-' + id);
+  if (el) el.remove();
+  updateEmptyState();
+  renumber();
   recalc();
 }
 
-function sortRows() {
-  const data = rowIds.map(id => ({
-    name: document.getElementById('rname-' + id)?.value ?? '',
-    rawReq: document.getElementById('rreq-' + id)?.dataset.rawreq ?? '',
-    rawCur: document.getElementById('rcur-' + id)?.dataset.rawcur ?? '',
-    duct: document.getElementById('rduct-' + id)?.value ?? '',
-  }));
-  data.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-  rowIds.forEach(id => document.getElementById('row-' + id)?.remove());
-  rowIds = []; rowCount = 0;
-  document.getElementById('emptyRow').style.display = 'none';
-  data.forEach(d => addRow(d.name, d.rawReq, d.rawCur, d.duct));
+function renumber() {
+  rowsData.forEach((row, i) => {
+    const el = document.getElementById('idx-' + row.id);
+    if (el) el.textContent = i + 1;
+    const nameEl = document.getElementById('rname-' + row.id);
+    if (nameEl && !nameEl.value) nameEl.placeholder = 'G' + (i + 1);
+  });
 }
 
-// ── RECALCULATE (index / ratio balancing) ─────────────
-function recalc() {
-  const cf = parseFloat(document.getElementById('cfVal').value) || 1;
-  const vel = document.getElementById('useVel').checked;
+function updateEmptyState() {
+  const emptyRow = document.getElementById('emptyRow');
+  if (emptyRow) {
+    emptyRow.style.display = rowsData.length === 0 ? '' : 'none';
+  }
+}
 
-  let totRawReq = 0, totRawCur = 0;
-  const rows = rowIds.map(id => {
-    const rawReq = parseFloat(document.getElementById('rreq-' + id)?.dataset.rawreq) || 0;
-    const rawCur = parseFloat(document.getElementById('rcur-' + id)?.dataset.rawcur) || 0;
-    const actual = rawCur * cf;
-    totRawReq += rawReq;
-    totRawCur += rawCur;
-    const pct = (rawReq > 0 && actual > 0) ? (actual / rawReq) * 100 : null;
-    return { id, rawReq, actual, pct };
-  });
+function clearAll() {
+  if (rowsData.length > 0 && !confirm('Clear all grille commissioning data?')) return;
+  rowsData.forEach(r => document.getElementById('row-' + r.id)?.remove());
+  rowsData = [];
+  rowCount = 0;
+  updateEmptyState();
+  localStorage.removeItem('aft_v6');
+  recalc();
+}
 
-  const actualCurSum = totRawCur * cf;
+// ── SORTING ───────────────────────────────────────────
+function toggleSort() {
+  sortMode = (sortMode + 1) % 3;
+  const sortBtn = document.getElementById('sortBtn');
 
-  // index run = the grille furthest below design (lowest % of design)
-  let indexRow = null;
-  rows.forEach(r => {
-    if (r.pct !== null && (!indexRow || r.pct < indexRow.pct)) indexRow = r;
-  });
+  if (sortMode === 1) {
+    sortBtn.textContent = '↕ Name';
+    rowsData.sort((a, b) => (a.name || '').toLowerCase().localeCompare((b.name || '').toLowerCase()));
+  } else if (sortMode === 2) {
+    sortBtn.textContent = '↕ Index %';
+    const cf = document.getElementById('useCF').checked ? (parseFloat(document.getElementById('cfVal').value) || 1) : 1;
+    const velMode = document.getElementById('useVel').checked;
 
-  const curSpeed = parseFloat(document.getElementById('fanSpeed').value) || 0;
-  let recSpeed = 0, ratio = 1;
-  if (indexRow && indexRow.pct > 0 && curSpeed > 0) {
-    recSpeed = Math.max(0, Math.min(100, Math.round(curSpeed * (100 / indexRow.pct))));
-    ratio = curSpeed > 0 ? recSpeed / curSpeed : 1;
+    rowsData.sort((a, b) => {
+      const pctA = getRowPct(a, velMode, cf);
+      const pctB = getRowPct(b, velMode, cf);
+      if (pctA === null && pctB === null) return 0;
+      if (pctA === null) return 1;
+      if (pctB === null) return -1;
+      return pctA - pctB;
+    });
+  } else {
+    sortBtn.textContent = '↕ Order';
+    rowsData.sort((a, b) => a.id - b.id);
   }
 
+  // Re-render in sorted order
+  document.getElementById('tbody').innerHTML = '';
+  document.getElementById('tbody').appendChild(document.getElementById('emptyRow') || createEmptyRow());
+  rowsData.forEach(r => renderRow(r));
+  updateEmptyState();
+  renumber();
+  recalc();
+}
+
+function createEmptyRow() {
+  const tr = document.createElement('tr');
+  tr.className = 'empty-row';
+  tr.id = 'emptyRow';
+  tr.innerHTML = '<td colspan="10">Tap <strong>+ Grille</strong> to start entering commissioning data</td>';
+  return tr;
+}
+
+// Helper to compute a row's calculated flow and %
+function getRowCalculations(row, velMode, cf) {
+  let actualFlow = null;
+
+  if (velMode) {
+    const area = parseDuctArea(row.duct);
+    if (area && area > 0 && row.vel !== null && !isNaN(row.vel)) {
+      actualFlow = area * row.vel * 1000 * cf;
+    } else if (row.cur !== null && !isNaN(row.cur)) {
+      actualFlow = row.cur * cf;
+    }
+  } else {
+    if (row.cur !== null && !isNaN(row.cur)) {
+      actualFlow = row.cur * cf;
+    } else if (row.vel !== null && !isNaN(row.vel)) {
+      const area = parseDuctArea(row.duct);
+      if (area && area > 0) {
+        actualFlow = area * row.vel * 1000 * cf;
+      }
+    }
+  }
+
+  let pct = null;
+  if (row.req !== null && !isNaN(row.req) && row.req > 0 && actualFlow !== null && actualFlow > 0) {
+    pct = (actualFlow / row.req) * 100;
+  }
+
+  return { actualFlow, pct };
+}
+
+function getRowPct(row, velMode, cf) {
+  return getRowCalculations(row, velMode, cf).pct;
+}
+
+// ── RECALCULATE (Multiple Index Support & Flow Redistribution) ────────
+function recalc() {
+  const useCF = document.getElementById('useCF').checked;
+  const cf = useCF ? (parseFloat(document.getElementById('cfVal').value) || 1) : 1;
+  const velMode = document.getElementById('useVel').checked;
+
+  let totalDesign = 0;
+  let totalActual = 0;
+  let validReqCount = 0;
+  let validActualCount = 0;
+
+  // Process all rows
+  let minPct = null;
+  let highestRow = null;
+
+  const calculatedRows = rowsData.map(row => {
+    const { actualFlow, pct } = getRowCalculations(row, velMode, cf);
+
+    if (row.req !== null && !isNaN(row.req) && row.req > 0) {
+      totalDesign += row.req;
+      validReqCount++;
+    }
+    if (actualFlow !== null && !isNaN(actualFlow) && actualFlow > 0) {
+      totalActual += actualFlow;
+      validActualCount++;
+    }
+
+    if (pct !== null) {
+      if (minPct === null || pct < minPct) {
+        minPct = pct;
+      }
+      if (!highestRow || pct > highestRow.pct) {
+        highestRow = { ...row, actualFlow, pct };
+      }
+    }
+
+    return { row, actualFlow, pct };
+  });
+
+  // Multiple Index Detection: Any grille within 1.5% of minPct is part of the Index Group!
+  const indexRows = calculatedRows
+    .filter(r => r.pct !== null && minPct !== null && (r.pct <= minPct + 1.5))
+    .map(r => r.row);
+  const indexIds = new Set(indexRows.map(r => r.id));
+
+  // Balanced target ratio: assuming fan maintains total air delivery across branch
+  const targetRatio = (totalDesign > 0 && totalActual > 0) ? (totalActual / totalDesign) : null;
+  const targetPct = targetRatio !== null ? targetRatio * 100 : null;
+
+  // Calculate recommended fan speed based on balanced state (Smart Fan Law)
+  const curSpeed = parseFloat(document.getElementById('fanSpeed').value) || 0;
+  let balancedFanSpeed = 0;
+
+  if (targetRatio !== null && targetRatio > 0 && curSpeed > 0) {
+    balancedFanSpeed = Math.round(curSpeed * (1 / targetRatio));
+  }
+
+  // Update Balanced Fan Speed badge
   const rsEl = document.getElementById('recSpeed');
-  if (indexRow && curSpeed > 0) {
-    rsEl.textContent = recSpeed + '%';
-    rsEl.className = 'rec-val ' + (recSpeed === curSpeed ? 'ok' : 'changed');
+  if (targetRatio !== null && curSpeed > 0) {
+    if (balancedFanSpeed > 100) {
+      rsEl.textContent = `${balancedFanSpeed}% (>100%)`;
+      rsEl.className = 'rec-val over';
+      rsEl.title = `Total fan flow is insufficient. Fan needs ${balancedFanSpeed}% speed to satisfy design flow.`;
+    } else {
+      rsEl.textContent = `${balancedFanSpeed}%`;
+      rsEl.className = 'rec-val ' + (Math.abs(balancedFanSpeed - curSpeed) <= 1 ? 'ok' : 'changed');
+      rsEl.title = `Optimal fan speed after proportional balancing: ${balancedFanSpeed}% (brings all grilles to 100% design flow)`;
+    }
   } else {
     rsEl.textContent = '—';
     rsEl.className = 'rec-val';
+    rsEl.title = '';
   }
 
-  // per-row display
-  rows.forEach(r => {
-    const pctEl = document.getElementById('rpct-' + r.id);
-    const flowEl = document.getElementById('rflow-' + r.id);
-    const rowEl = document.getElementById('row-' + r.id);
-    const isIndex = indexRow && r.id === indexRow.id;
-    rowEl?.classList.toggle('idxrow', !!isIndex);
+  // Calculate Step-by-Step Redistribution Physics for Highest Grille vs Index Group
+  let stepAdvice = null;
+  if (minPct !== null && highestRow && !indexIds.has(highestRow.id) && highestRow.pct > minPct + 5) {
+    const qHigh = highestRow.actualFlow;
+    const dHigh = highestRow.req;
+    const qRem = totalActual - qHigh;
 
-    if (r.pct !== null) {
-      const rounded = Math.round(r.pct);
-      pctEl.innerHTML = rounded + '%' + (isIndex ? ' <span class="idxtag">IDX</span>' : '');
-      pctEl.className = 'rd ' + (Math.abs(r.pct - 100) <= 5 ? 'ok' : 'changed');
-    } else {
-      pctEl.textContent = '—';
-      pctEl.className = 'rd empty';
+    // Combined flow & design of all index group terminals
+    const idxTotalFlow = calculatedRows
+      .filter(r => indexIds.has(r.row.id))
+      .reduce((sum, r) => sum + (r.actualFlow || 0), 0);
+    const idxTotalDesign = calculatedRows
+      .filter(r => indexIds.has(r.row.id))
+      .reduce((sum, r) => sum + (r.row.req || 0), 0);
+
+    if (qRem > 0 && idxTotalDesign > 0 && dHigh > 0) {
+      const fIdx = idxTotalFlow / qRem; // proportion of cut flow shifting to index terminals
+      const x = (qHigh * idxTotalDesign - idxTotalFlow * dHigh) / (idxTotalDesign + dHigh * fIdx);
+
+      if (x > 0 && x < qHigh) {
+        const stepTargetFlow = qHigh - x;
+        const stepNewIdxRatio = (idxTotalFlow + (x * fIdx)) / idxTotalDesign;
+        const stepTargetPct = (stepTargetFlow / dHigh) * 100;
+        const areaHigh = parseDuctArea(highestRow.duct);
+        const stepTargetVel = (areaHigh && areaHigh > 0) ? (stepTargetFlow / (1000 * areaHigh)) : null;
+
+        const idxNames = indexRows.map(r => r.name || `G${rowsData.findIndex(row => row.id === r.id) + 1}`).join(' & ');
+
+        stepAdvice = {
+          highName: highestRow.name || `G${rowsData.findIndex(r => r.id === highestRow.id) + 1}`,
+          highCurrentPct: Math.round(highestRow.pct),
+          highCurrentFlow: qHigh,
+          targetFlow: stepTargetFlow,
+          targetVel: stepTargetVel,
+          targetPct: Math.round(stepTargetPct),
+          idxNames: idxNames,
+          idxCount: indexRows.length,
+          idxCurrentPct: Math.round(minPct),
+          idxNewPct: Math.round(stepNewIdxRatio * 100),
+          cutFlow: x
+        };
+      }
+    }
+  }
+
+  // Update row UI elements
+  calculatedRows.forEach(({ row, actualFlow, pct }) => {
+    const rowEl = document.getElementById('row-' + row.id);
+    const targetEl = document.getElementById('rtarget-' + row.id);
+    const pctEl = document.getElementById('rpct-' + row.id);
+    const isIndex = indexIds.has(row.id);
+
+    if (rowEl) rowEl.classList.toggle('idxrow', !!isIndex);
+
+    // Target Column & Recommended Total Reading
+    if (targetEl) {
+      if (row.req !== null && targetRatio !== null) {
+        const rowTargetFlow = row.req * targetRatio;
+        const area = parseDuctArea(row.duct);
+        const rowTargetVel = (area && area > 0) ? (rowTargetFlow / (1000 * area)) : null;
+
+        let mainDisplay = '';
+        let badgeText = '';
+        let badgeClass = 'tag-set';
+
+        if (velMode) {
+          mainDisplay = rowTargetVel ? `${fmtDec(rowTargetVel)} m/s` : `${fmt(rowTargetFlow)} L/s`;
+
+          if (isIndex) {
+            badgeText = '100% OPEN (Index)';
+            badgeClass = 'tag-idx';
+          } else if (actualFlow !== null) {
+            const diffPct = pct - targetPct;
+            if (Math.abs(diffPct) <= 5) {
+              badgeText = '✓ Balanced';
+              badgeClass = 'tag-ok';
+            } else {
+              badgeText = rowTargetVel ? `Set to ${fmtDec(rowTargetVel)} m/s` : `Set to ${fmt(rowTargetFlow)} L/s`;
+            }
+          }
+        } else {
+          mainDisplay = `${fmt(rowTargetFlow)} L/s`;
+
+          if (isIndex) {
+            badgeText = '100% OPEN (Index)';
+            badgeClass = 'tag-idx';
+          } else if (actualFlow !== null) {
+            const diffPct = pct - targetPct;
+            if (Math.abs(diffPct) <= 5) {
+              badgeText = '✓ Balanced';
+              badgeClass = 'tag-ok';
+            } else {
+              badgeText = `Set to ${fmt(rowTargetFlow)} L/s`;
+            }
+          }
+        }
+
+        targetEl.innerHTML = `
+          <span class="target-val">${mainDisplay}</span>
+          ${badgeText ? `<span class="action-tag ${badgeClass}">${badgeText}</span>` : ''}
+        `;
+      } else {
+        targetEl.innerHTML = `<span class="target-val">—</span><span class="action-tag">—</span>`;
+      }
     }
 
-    // update flow column in velocity mode
-    if (vel && flowEl) {
-      if (r.actual > 0) {
-        flowEl.textContent = fmt(r.actual) + ' L/s';
+    // % Design column
+    if (pctEl) {
+      if (pct !== null) {
+        const rounded = Math.round(pct);
+        pctEl.innerHTML = `${rounded}%${isIndex ? '<span class="idxtag">IDX</span>' : ''}`;
+
+        // Standard HVAC Balancing Tolerance: 90% to 110% is In Tolerance
+        if (pct >= 90 && pct <= 110) {
+          pctEl.className = 'rd ok';
+        } else if (pct >= 75 && pct <= 125) {
+          pctEl.className = 'rd changed';
+        } else {
+          pctEl.className = 'rd danger';
+        }
       } else {
-        flowEl.textContent = '';
+        pctEl.textContent = '—';
+        pctEl.className = 'rd empty';
       }
     }
   });
 
-  // stats bar
-  const useCF = document.getElementById('useCF').checked;
-  const n = rowIds.length;
+  // Update Stats Bar
+  const n = rowsData.length;
   document.getElementById('st-n').textContent = n;
 
-  if (useCF) {
-    document.getElementById('st-req-lbl').textContent = 'Target Sum (L/s)';
-    document.getElementById('st-cur-lbl').textContent = 'Raw Hood (L/s)';
-    document.getElementById('st-req').textContent = n ? fmt(totRawReq / cf) : '—';
-    document.getElementById('st-cur').textContent = n ? fmt(totRawCur) : '—';
-  } else {
-    document.getElementById('st-req-lbl').textContent = 'Design Sum (L/s)';
-    document.getElementById('st-cur-lbl').textContent = 'Actual Flow (L/s)';
-    document.getElementById('st-req').textContent = n ? fmt(totRawReq) : '—';
-    document.getElementById('st-cur').textContent = n ? fmt(actualCurSum) : '—';
-  }
+  document.getElementById('st-req-lbl').textContent = useCF ? 'Target Sum (L/s)' : 'Total Design (L/s)';
+  document.getElementById('st-cur-lbl').textContent = useCF ? 'Actual (CF) (L/s)' : 'Total Actual (L/s)';
 
-  const pctEl2 = document.getElementById('st-pct');
-  if (n && totRawReq > 0) {
-    const pct = (actualCurSum / totRawReq) * 100;
-    pctEl2.textContent = pct.toFixed(1) + '%';
-    pctEl2.className = 'sv ' + (Math.abs(pct - 100) < 5 ? 'ok' : 'warn');
-  } else {
-    pctEl2.textContent = '—';
-    pctEl2.className = 'sv';
-  }
+  document.getElementById('st-req').textContent = validReqCount ? fmt(totalDesign) : '—';
+  document.getElementById('st-cur').textContent = validActualCount ? fmt(totalActual) : '—';
 
-  // summary chips: index run, fan speed change, and grilles projected to run hot after the speed change
-  const bar = document.getElementById('sumbar');
-  bar.innerHTML = '<span class="sum-lbl">Index</span>';
-
-  if (!n) {
-    bar.innerHTML += `<span class="chip chip-ok">✓ Add grilles to begin</span>`;
-  } else if (!indexRow) {
-    bar.innerHTML += `<span class="chip chip-ok">Enter design + flow for each grille</span>`;
-  } else {
-    const nm = document.getElementById('rname-' + indexRow.id)?.value || ('Grille ' + indexRow.id);
-    bar.innerHTML += `<span class="chip chip-idx">🎯 ${esc(nm)} — ${Math.round(indexRow.pct)}% (lowest)</span>`;
-
-    if (curSpeed > 0 && recSpeed !== curSpeed) {
-      bar.innerHTML += `<span class="chip chip-fan">⚡ Fan ${curSpeed}% → ${recSpeed}% to bring index to 100%</span>`;
-    } else if (curSpeed > 0) {
-      bar.innerHTML += `<span class="chip chip-ok">✓ Fan speed already meets index run</span>`;
+  const totalPctEl = document.getElementById('st-pct');
+  if (validReqCount && validActualCount && totalDesign > 0) {
+    const totalPct = (totalActual / totalDesign) * 100;
+    totalPctEl.textContent = totalPct.toFixed(1) + '%';
+    if (totalPct >= 90 && totalPct <= 110) {
+      totalPctEl.className = 'sv ok';
+    } else if (totalPct >= 75 && totalPct <= 125) {
+      totalPctEl.className = 'sv warn';
+    } else {
+      totalPctEl.className = 'sv danger';
     }
-
-    if (ratio !== 1) {
-      const hot = rows.filter(r => r.pct !== null && r.id !== indexRow.id && (r.pct * ratio) > 130);
-      hot.forEach(r => {
-        const rnm = document.getElementById('rname-' + r.id)?.value || ('Grille ' + r.id);
-        bar.innerHTML += `<span class="chip chip-warn">⚠ ${esc(rnm)} → ~${Math.round(r.pct * ratio)}% of design at rec. speed</span>`;
-      });
-    }
+  } else {
+    totalPctEl.textContent = '—';
+    totalPctEl.className = 'sv';
   }
+
+  // Update Advisor Banner & Summary Bar
+  renderAdvisor(stepAdvice, indexRows, targetPct, validActualCount, n, velMode);
+  renderSummary(indexRows, minPct, curSpeed, balancedFanSpeed, targetPct, calculatedRows);
 
   saveState();
 }
 
-// ── SAVE / LOAD ───────────────────────────────────────
+function renderAdvisor(stepAdvice, indexRows, targetPct, validCount, totalCount, velMode) {
+  const advisorText = document.getElementById('advisorText');
+  if (!advisorText) return;
+
+  if (totalCount === 0 || validCount === 0) {
+    advisorText.innerHTML = 'Enter Design and Measured readings to calculate proportional balancing targets.';
+    return;
+  }
+
+  if (stepAdvice) {
+    const targetFormatted = velMode && stepAdvice.targetVel
+      ? `<strong>${fmtDec(stepAdvice.targetVel)} m/s</strong>`
+      : `<strong>${fmt(stepAdvice.targetFlow)} L/s</strong>`;
+
+    const idxLabel = stepAdvice.idxCount > 1 ? `Index Group (${esc(stepAdvice.idxNames)})` : `Index (${esc(stepAdvice.idxNames)})`;
+
+    advisorText.innerHTML = `
+      👉 <strong>Next Step:</strong> Throttle <strong>${esc(stepAdvice.highName)}</strong> (${stepAdvice.highCurrentPct}%) to <strong>Set: ${targetFormatted}</strong> (${stepAdvice.targetPct}%).
+      Airflow shifts: ${idxLabel} will rise from <strong>${stepAdvice.idxCurrentPct}% → ${stepAdvice.idxNewPct}%</strong>.
+    `;
+  } else if (indexRows.length > 0 && targetPct) {
+    advisorText.innerHTML = `
+      ✓ <strong>Proportionally Balanced!</strong> All dampers matched to ~${Math.round(targetPct)}% design proportion. Set fan speed to meet 100% design flow.
+    `;
+  } else {
+    advisorText.innerHTML = 'Enter measured flows on all grilles to determine the index run and optimal flow redistribution.';
+  }
+}
+
+function renderSummary(indexRows, minPct, curSpeed, balancedFanSpeed, targetPct, calculatedRows) {
+  const bar = document.getElementById('sumbar');
+  bar.innerHTML = '<span class="sum-lbl">Balancing Status</span>';
+
+  if (rowsData.length === 0) {
+    bar.innerHTML += '<span class="chip chip-ok">✓ Add grilles to begin</span>';
+    return;
+  }
+
+  if (indexRows.length === 0 || minPct === null) {
+    bar.innerHTML += '<span class="chip chip-warn">Enter Design and Measured readings for each grille</span>';
+    return;
+  }
+
+  const idxNames = indexRows.map(r => r.name || `G${rowsData.findIndex(row => row.id === r.id) + 1}`).join(', ');
+  const idxLabel = indexRows.length > 1 ? `🎯 Index Group: ${esc(idxNames)}` : `🎯 Index: ${esc(idxNames)}`;
+
+  bar.innerHTML += `<span class="chip chip-idx">${idxLabel} @ ${Math.round(minPct)}% (Keep 100% Open)</span>`;
+
+  if (targetPct !== null) {
+    bar.innerHTML += `<span class="chip chip-smart">📊 Balanced Target: ${Math.round(targetPct)}%</span>`;
+  }
+
+  if (curSpeed > 0 && balancedFanSpeed > 0) {
+    if (balancedFanSpeed > 100) {
+      bar.innerHTML += `<span class="chip chip-alert">⚠ Fan flow low: needs ${balancedFanSpeed}% speed to satisfy design flow</span>`;
+    } else if (balancedFanSpeed !== curSpeed) {
+      bar.innerHTML += `<span class="chip chip-fan">⚡ Post-Balance Fan Spd: ${curSpeed}% → ${balancedFanSpeed}% (brings all to 100%)</span>`;
+    } else {
+      bar.innerHTML += `<span class="chip chip-ok">✓ Fan speed already at optimal 100% balanced level (${curSpeed}%)</span>`;
+    }
+  }
+}
+
+// ── SAVE / LOAD STATE ──────────────────────────────────
 function saveState() {
-  localStorage.setItem('aft5', JSON.stringify({
-    fanName:  document.getElementById('fanName').value,
-    fanSpeed: document.getElementById('fanSpeed').value,
-    useCF:    document.getElementById('useCF').checked,
-    cfVal:    document.getElementById('cfVal').value,
-    useVel:   document.getElementById('useVel').checked,
-    rows: rowIds.map(id => ({
-      name:   document.getElementById('rname-' + id)?.value ?? '',
-      rawReq: document.getElementById('rreq-' + id)?.dataset.rawreq ?? '',
-      rawCur: document.getElementById('rcur-' + id)?.dataset.rawcur ?? '',
-      duct:   document.getElementById('rduct-' + id)?.value ?? '',
-      vel:    document.getElementById('rvel-' + id)?.value ?? '',
+  const state = {
+    fanName:     document.getElementById('fanName').value,
+    fanSpeed:    document.getElementById('fanSpeed').value,
+    useCF:       document.getElementById('useCF').checked,
+    cfVal:       document.getElementById('cfVal').value,
+    useVel:      document.getElementById('useVel').checked,
+    defaultDuct: document.getElementById('defaultDuct').value,
+    rows: rowsData.map(r => ({
+      name: r.name,
+      req:  r.req,
+      cur:  r.cur,
+      duct: r.duct,
+      vel:  r.vel
     }))
-  }));
+  };
+  localStorage.setItem('aft_v6', JSON.stringify(state));
 }
 
 function loadState() {
-  const raw = localStorage.getItem('aft5') || localStorage.getItem('aft4') || localStorage.getItem('aft3');
-  if (!raw) { recalc(); return; }
+  const raw = localStorage.getItem('aft_v6') || localStorage.getItem('aft5') || localStorage.getItem('aft4') || localStorage.getItem('aft3');
+  if (!raw) {
+    onSysName();
+    recalc();
+    return;
+  }
+
   try {
     const s = JSON.parse(raw);
-    document.getElementById('fanName').value  = s.fanName  || '';
-    document.getElementById('fanSpeed').value = s.fanSpeed || 50;
-    document.getElementById('useCF').checked  = !!s.useCF;
-    document.getElementById('cfVal').value    = s.cfVal    || 1.0;
-    document.getElementById('useVel').checked = !!s.useVel;
-    onSysName();
+    applyStateData(s);
+  } catch (e) {
+    console.warn('State load error:', e);
+  }
 
-    document.body.classList.toggle('velmode', !!s.useVel);
-    document.getElementById('cfVal').style.display = s.useCF ? 'inline-block' : 'none';
-    document.getElementById('th-req').textContent = s.useCF ? 'Target (Req/CF)' : (s.useVel ? 'Req (m/s)' : 'Req (L/s)');
-
-    (s.rows || s.grilles || []).forEach(r => {
-      const rawReq = r.rawReq !== undefined ? r.rawReq : (r.req || r.required || '');
-      const rawCur = r.rawCur !== undefined ? r.rawCur : (r.cur || r.current || '');
-      addRow(r.name || r.label || '', rawReq, rawCur, r.duct || '');
-    });
-  } catch (e) { console.warn('load failed', e); }
   recalc();
+}
+
+function applyStateData(s) {
+  document.getElementById('fanName').value     = s.fanName || s.systemName || '';
+  document.getElementById('fanSpeed').value    = s.fanSpeed || 50;
+  document.getElementById('useCF').checked     = !!s.useCF;
+  document.getElementById('cfVal').value       = s.cfVal || 1.0;
+  document.getElementById('useVel').checked    = !!s.useVel;
+  if (s.defaultDuct) {
+    document.getElementById('defaultDuct').value = s.defaultDuct;
+  }
+
+  onSysName();
+  document.body.classList.toggle('velmode', !!s.useVel);
+  document.getElementById('th-req').textContent = s.useVel ? 'Design (m/s)' : 'Design (L/s)';
+  document.getElementById('th-target').textContent = s.useVel ? 'Target (m/s)' : 'Target Flow';
+  document.getElementById('cfField').style.display = s.useCF ? 'flex' : 'none';
+
+  // Clear existing rendered rows
+  rowsData.forEach(r => document.getElementById('row-' + r.id)?.remove());
+  rowsData = [];
+  rowCount = 0;
+
+  const rows = s.rows || s.grilles || [];
+  rows.forEach(r => {
+    const req = r.req !== undefined && r.req !== null ? r.req : (r.rawReq || r.required || null);
+    const cur = r.cur !== undefined && r.cur !== null ? r.cur : (r.rawCur || r.current || null);
+    addRow({
+      name: r.name || r.label || '',
+      req:  req,
+      cur:  cur,
+      duct: r.duct || '',
+      vel:  r.vel !== undefined ? r.vel : null
+    });
+  });
+}
+
+// ── JSON EXPORT & IMPORT ──────────────────────────────
+function exportJSON() {
+  const sysName = document.getElementById('fanName').value.trim() || 'Commissioning-System';
+  const date = new Date().toISOString().split('T')[0];
+
+  const exportPayload = {
+    version: "1.0",
+    appName: "Airflow Balancing Tool",
+    exportedAt: new Date().toISOString(),
+    systemName: document.getElementById('fanName').value,
+    fanSpeed: parseFloat(document.getElementById('fanSpeed').value) || 50,
+    useCF: document.getElementById('useCF').checked,
+    cfVal: parseFloat(document.getElementById('cfVal').value) || 1.0,
+    useVel: document.getElementById('useVel').checked,
+    defaultDuct: document.getElementById('defaultDuct').value,
+    grilles: rowsData.map(r => ({
+      name: r.name,
+      req:  r.req,
+      cur:  r.cur,
+      duct: r.duct,
+      vel:  r.vel
+    }))
+  };
+
+  const jsonStr = JSON.stringify(exportPayload, null, 2);
+  const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `airflow-balancing-${sysName.replace(/[^a-z0-9_-]/gi, '_').toLowerCase()}-${date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function triggerJSONImport() {
+  document.getElementById('jsonFileInput').click();
+}
+
+function handleJSONImport(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data || (typeof data !== 'object')) {
+        alert('Invalid JSON file format.');
+        return;
+      }
+
+      applyStateData(data);
+      saveState();
+      recalc();
+
+      const count = (data.grilles || data.rows || []).length;
+      const bar = document.getElementById('sumbar');
+      if (bar) {
+        bar.innerHTML = `<span class="chip chip-ok">✓ Successfully imported ${count} grilles</span>` + bar.innerHTML;
+      }
+    } catch (err) {
+      alert('Error parsing JSON file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
 }
 
 // ── EXPORT CSV ────────────────────────────────────────
 function exportCSV() {
   const useCF   = document.getElementById('useCF').checked;
-  const useVel  = document.getElementById('useVel').checked;
+  const velMode = document.getElementById('useVel').checked;
   const cf      = useCF ? (parseFloat(document.getElementById('cfVal').value) || 1) : 1;
-  const sysName = document.getElementById('fanName').value || 'System';
+  const sysName = document.getElementById('fanName').value.trim() || 'Commissioning-System';
   const speed   = document.getElementById('fanSpeed').value;
-  const date    = new Date().toLocaleDateString();
+  const date    = new Date().toISOString().split('T')[0];
 
-  let totRawReq = 0, totRawCur = 0;
-  const data = rowIds.map((id, i) => {
-    const name = document.getElementById('rname-' + id)?.value || '';
-    const duct = document.getElementById('rduct-' + id)?.value || '';
-    const rawReq = parseFloat(document.getElementById('rreq-' + id)?.dataset.rawreq) || 0;
-    const rawCur = parseFloat(document.getElementById('rcur-' + id)?.dataset.rawcur) || 0;
-    totRawReq += rawReq;
-    totRawCur += rawCur;
-    const actual = rawCur * cf;
-    const pct = (rawReq > 0 && actual > 0) ? (actual / rawReq) * 100 : null;
-    // compute display values
-    let reqDisp = fmt(rawReq), velDisp = '', actualDisp = fmt(actual);
-    if (useVel && duct) {
-      const area = parseDuctArea(duct);
-      if (area && area > 0) {
-        const reqV = useCF ? rawReq / cf : rawReq;
-        const curV = useCF ? rawCur : rawCur * cf;
-        reqDisp = fmtDec(reqV / 1000 / area);
-        velDisp = fmtDec(curV / 1000 / area);
-      }
+  let totReq = 0, totActual = 0;
+  let minPct = null;
+
+  const tableData = rowsData.map((row, i) => {
+    const { actualFlow, pct } = getRowCalculations(row, velMode, cf);
+    if (row.req) totReq += row.req;
+    if (actualFlow) totActual += actualFlow;
+    if (pct !== null && (minPct === null || pct < minPct)) {
+      minPct = pct;
     }
-    return { i: i + 1, name, duct, reqDisp, velDisp, actualDisp, pct, id };
+
+    const area = parseDuctArea(row.duct);
+    let designVelStr = '';
+    if (row.req !== null && area && area > 0) {
+      designVelStr = fmtDec(row.req / (1000 * area));
+    }
+
+    return {
+      num: i + 1,
+      name: row.name || `G${i + 1}`,
+      designFlow: row.req !== null ? fmt(row.req) : '',
+      designVel: designVelStr,
+      duct: row.duct || '',
+      vel: row.vel !== null ? fmt(row.vel) : '',
+      actual: actualFlow !== null ? fmt(actualFlow) : '',
+      pctVal: pct,
+      pct: pct !== null ? Math.round(pct) + '%' : '',
+      isIndex: false
+    };
   });
 
-  let indexRow = null;
-  data.forEach(r => { if (r.pct !== null && (!indexRow || r.pct < indexRow.pct)) indexRow = r; });
+  tableData.forEach(d => {
+    if (d.pctVal !== null && minPct !== null && d.pctVal <= minPct + 1.5) {
+      d.isIndex = true;
+    }
+  });
 
+  const targetRatio = (totReq > 0 && totActual > 0) ? (totActual / totReq) : null;
   const curSpeed = parseFloat(speed) || 0;
   let recSpeed = 0;
-  if (indexRow && indexRow.pct > 0 && curSpeed > 0) {
-    recSpeed = Math.max(0, Math.min(100, Math.round(curSpeed * (100 / indexRow.pct))));
+  if (targetRatio !== null && targetRatio > 0 && curSpeed > 0) {
+    recSpeed = Math.round(curSpeed * (1 / targetRatio));
   }
 
-  const headers = useVel
-    ? ['#', 'Grille', 'Req (m/s)', 'Duct (mm)', 'Vel (m/s)', 'Flow (L/s)', '% of Design', 'Index Run']
-    : ['#', 'Grille', 'Req (L/s)', 'Actual (L/s)', '% of Design', 'Index Run'];
+  const headers = velMode
+    ? ['#', 'Grille', 'Design (m/s)', 'Duct (mm)', 'Measured Vel (m/s)', 'Target (m/s)', '% Design', 'Index Run']
+    : ['#', 'Grille', 'Design (L/s)', 'Actual Flow (L/s)', 'Target Flow (L/s)', '% Design', 'Index Run'];
 
-  const rowsOut = data.map(r => {
-    const isIdx = indexRow && r.id === indexRow.id ? 'YES' : '';
-    const pctStr = r.pct !== null ? Math.round(r.pct) + '%' : '';
-    return useVel
-      ? [r.i, r.name, r.reqDisp, r.duct, r.velDisp, r.actualDisp, pctStr, isIdx]
-      : [r.i, r.name, r.reqDisp, r.actualDisp, pctStr, isIdx];
+  const rowsOut = tableData.map(r => {
+    const rowObj = rowsData[r.num - 1];
+    const targetFlow = (rowObj && rowObj.req && targetRatio) ? fmt(rowObj.req * targetRatio) : '';
+    const area = rowObj ? parseDuctArea(rowObj.duct) : null;
+    const targetVel = (targetFlow && area && area > 0) ? fmtDec(parseFloat(targetFlow) / (1000 * area)) : '';
+
+    return velMode
+      ? [r.num, r.name, r.designVel, r.duct, r.vel, targetVel, r.pct, r.isIndex ? 'YES (INDEX)' : '']
+      : [r.num, r.name, r.designFlow, r.actual, targetFlow, r.pct, r.isIndex ? 'YES (INDEX)' : ''];
   });
 
-  const csvRows = [
-    [`Airflow Balancing Report (Index Method) — ${sysName} — ${date}`],
-    [`Fan Speed: ${speed}%`, `Recommended: ${recSpeed || '—'}%`, `Correction Factor: ${cf}`, `Index Run: ${indexRow ? (document.getElementById('rname-' + indexRow.id)?.value || '#' + indexRow.id) : '—'}`],
+  const totPct = totReq > 0 && totActual > 0 ? ((totActual / totReq) * 100).toFixed(1) + '%' : '';
+
+  const totalsRow = velMode
+    ? ['Totals', '', '', '', fmt(totActual), '', totPct, '']
+    : ['Totals', '', fmt(totReq), fmt(totActual), fmt(totActual), totPct, ''];
+
+  const csvContent = [
+    [`Airflow Balancing Report (Index Method & Flow Redistribution) — ${sysName} — ${date}`],
+    [`Fan Speed: ${speed}%`, `Post-Balance Fan Speed: ${recSpeed || '—'}%`, `Correction Factor: ${cf}`],
     [],
     headers,
     ...rowsOut,
     [],
-    ['Totals', '', fmt(totRawReq), ...(useVel ? ['', '', fmt(totRawCur * cf)] : [fmt(totRawCur * cf)])]
+    totalsRow
   ];
 
-  const csv = csvRows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const csv = csvContent
+    .map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = `airflow-${sysName.replace(/\s+/g, '-').toLowerCase()}-${date.replace(/\//g, '-')}.csv`;
+  a.href = url;
+  a.download = `airflow-balancing-${sysName.replace(/[^a-z0-9_-]/gi, '_').toLowerCase()}-${date}.csv`;
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 window.onload = loadState;
