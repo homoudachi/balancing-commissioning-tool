@@ -59,89 +59,94 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10px;
-  height: 42px;
-  gap: 6px;
+  padding: 0 8px;
+  height: 40px;
+  gap: 4px;
 }
 .brand {
-  display: flex; align-items: center; gap: 6px;
-  font-family: var(--sans); font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 700;
   white-space: nowrap; overflow: hidden;
 }
-.brand-icon { font-size: 15px; }
+.brand-icon { font-size: 14px; }
 .brand-sub {
-  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 400;
   color: var(--muted); border-left: 1px solid var(--border2);
-  padding-left: 6px; margin-left: 2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;
+  padding-left: 5px; margin-left: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px;
 }
-.top-actions { display: flex; align-items: center; gap: 4px; }
+.top-actions { display: flex; align-items: center; gap: 3px; }
 
-/* ── SETTINGS BAR ── */
+/* ── SETTINGS BAR (Responsive 2-line layout on mobile) ── */
 .settingsbar {
   flex-shrink: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0;
-  height: 38px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  padding: 2px 4px;
+  gap: 2px;
+  min-height: 38px;
 }
-.settingsbar::-webkit-scrollbar { display: none; }
+.sb-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
 .sb-field {
-  display: flex; align-items: center; gap: 4px;
-  padding: 0 7px; height: 100%;
+  display: flex; align-items: center; gap: 3px;
+  padding: 2px 5px; height: 32px;
   border-right: 1px solid var(--border);
   flex-shrink: 0;
 }
-.sb-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; font-weight: 600; }
+.sb-label { font-size: 8.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; font-weight: 600; }
 .sb-input {
   background: var(--surface2); border: 1px solid var(--border);
   border-radius: 3px;
-  color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500;
-  outline: none; padding: 2px 4px;
+  color: var(--text); font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+  outline: none; padding: 2px 3px;
   transition: border-color .15s, background .15s;
 }
 .sb-input:focus { border-color: var(--accent); background: var(--surface3); }
-.sb-input.sys { width: 75px; }
-.sb-input.spd { width: 38px; text-align: center; }
-.sb-input.cf  { width: 42px; text-align: center; }
-.sb-input.duct { width: 56px; text-align: center; }
+.sb-input.sys { width: 68px; }
+.sb-input.spd { width: 34px; text-align: center; }
+.sb-input.cf  { width: 38px; text-align: center; }
+.sb-input.duct { width: 50px; text-align: center; }
 
 /* Recommended Speed badge */
 .rec-box {
   display: flex; flex-direction: column; justify-content: center;
-  padding: 0 7px; height: 100%; border-right: 1px solid var(--border);
-  flex-shrink: 0; gap: 0; min-width: 60px;
+  padding: 0 5px; height: 32px; border-right: 1px solid var(--border);
+  flex-shrink: 0; gap: 0; min-width: 52px;
 }
-.rec-label { font-size: 8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
-.rec-val { font-size: 13px; font-weight: 700; color: var(--dim); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rec-label { font-size: 7.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+.rec-val { font-size: 12px; font-weight: 700; color: var(--dim); line-height: 1; font-variant-numeric: tabular-nums; }
 .rec-val.changed { color: var(--warn); }
 .rec-val.ok      { color: var(--ok); }
 .rec-val.over    { color: var(--danger); }
 
 /* Toggle pills */
 .tg-wrap {
-  display: flex; align-items: center; gap: 4px;
-  padding: 0 7px; height: 100%; border-right: 1px solid var(--border);
+  display: flex; align-items: center; gap: 3px;
+  padding: 0 5px; height: 32px; border-right: 1px solid var(--border);
   cursor: pointer; flex-shrink: 0; user-select: none;
 }
 .tg-wrap input[type=checkbox] { display: none; }
 .pill {
-  width: 24px; height: 13px; background: var(--border2);
-  border-radius: 7px; position: relative; transition: background .15s; flex-shrink: 0;
+  width: 22px; height: 12px; background: var(--border2);
+  border-radius: 6px; position: relative; transition: background .15s; flex-shrink: 0;
 }
 .pill::after {
   content: ''; position: absolute;
-  width: 9px; height: 9px; background: var(--muted);
+  width: 8px; height: 8px; background: var(--muted);
   border-radius: 50%; top: 2px; left: 2px;
   transition: transform .15s, background .15s;
 }
 input:checked ~ .pill { background: var(--adim); }
-input:checked ~ .pill::after { transform: translateX(11px); background: var(--accent); }
-.tg-lbl { font-size: 10px; color: var(--dim); white-space: nowrap; font-weight: 500; }
+input:checked ~ .pill::after { transform: translateX(10px); background: var(--accent); }
+.tg-lbl { font-size: 9.5px; color: var(--dim); white-space: nowrap; font-weight: 500; }
 
 /* velocity-only in settings */
 .vel-setting { display: none; }
@@ -162,29 +167,29 @@ body.velmode .vel-setting { display: flex; }
 }
 .stat:last-child { border-right: none; }
 .sl { font-size: 8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; font-weight: 600; }
-.sv { font-size: 12.5px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sv { font-size: 12px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sv.ok   { color: var(--ok); }
 .sv.warn { color: var(--warn); }
 .sv.danger { color: var(--danger); }
 .sv.hi   { color: var(--accent); }
 
-/* ── SMART BALANCING ADVISOR BANNER ── */
+/* ── SMART BALANCING ADVISOR BANNER (Clean, Multi-line, No Cutoff) ── */
 .advisor-bar {
   flex-shrink: 0;
   background: #111726;
   border-bottom: 1px solid #1e2c4a;
-  padding: 4px 8px;
+  padding: 5px 8px;
   display: flex;
-  align-items: center;
-  font-size: 10.5px;
-  line-height: 1.2;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.35;
 }
-.advisor-content {
+.advisor-header {
   display: flex;
   align-items: center;
-  gap: 5px;
-  width: 100%;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 6px;
 }
 .advisor-badge {
   background: #2563eb;
@@ -195,21 +200,60 @@ body.velmode .vel-setting { display: flex; }
   border-radius: 2px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  flex-shrink: 0;
 }
+.advisor-plan-btn {
+  background: transparent;
+  border: 1px solid #2a406c;
+  color: #93c5fd;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.advisor-plan-btn:hover { background: #1e3056; }
 .advisor-text {
   color: #dbeafe;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-break: break-word;
 }
 .advisor-text strong { color: #ffffff; font-weight: 600; }
+
+/* Plan Drawer / Roadmap */
+.roadmap-box {
+  display: none;
+  background: #0c101a;
+  border: 1px solid #1e2c4a;
+  border-radius: 4px;
+  padding: 6px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  gap: 4px;
+  flex-direction: column;
+}
+.roadmap-box.open { display: flex; }
+.roadmap-step {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+.roadmap-step:last-child { border-bottom: none; }
+.step-num {
+  font-weight: 700;
+  color: #93c5fd;
+  font-size: 9px;
+  background: #1e3056;
+  padding: 1px 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
 
 /* ── TABLE WRAPPER ── */
 .table-wrap {
   flex: 1;
   overflow-y: auto;
-  overflow-x: hidden; /* Perfect fit on mobile - no horizontal scrolling! */
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   background: var(--bg);
   width: 100%;
@@ -218,16 +262,16 @@ body.velmode .vel-setting { display: flex; }
 table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed; /* Strict column sizing so table 100% matches mobile screen */
+  table-layout: fixed;
 }
 
-/* Default / Mobile proportional widths */
+/* Proportional Column Widths */
 body:not(.velmode) .c-idx    { width: 7%; text-align: center; }
-body:not(.velmode) .c-name   { width: 20%; }
+body:not(.velmode) .c-name   { width: 21%; }
 body:not(.velmode) .c-req    { width: 17%; }
 body:not(.velmode) .c-cur    { width: 17%; }
 body:not(.velmode) .c-target { width: 18%; }
-body:not(.velmode) .c-pct    { width: 14%; }
+body:not(.velmode) .c-pct    { width: 13%; }
 body:not(.velmode) .c-del    { width: 7%; text-align: center; }
 
 body.velmode .c-idx    { width: 6%; text-align: center; }
@@ -235,8 +279,8 @@ body.velmode .c-name   { width: 16%; }
 body.velmode .c-req    { width: 15%; }
 body.velmode .c-duct   { width: 15%; }
 body.velmode .c-vel    { width: 15%; }
-body.velmode .c-target { width: 15%; }
-body.velmode .c-pct    { width: 12%; }
+body.velmode .c-target { width: 16%; }
+body.velmode .c-pct    { width: 11%; }
 body.velmode .c-del    { width: 6%; text-align: center; }
 
 thead {
@@ -247,8 +291,8 @@ thead {
 }
 th {
   padding: 4px 2px;
-  font-size: 9px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.04em; color: var(--muted);
+  font-size: 8.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--muted);
   border-bottom: 1px solid var(--border2);
   border-right: 1px solid var(--border);
   white-space: nowrap;
@@ -274,7 +318,11 @@ tbody tr.idxrow {
   background: rgba(59,130,246,0.09) !important;
   border-left: 2px solid var(--accent);
 }
-tbody tr:nth-child(even):not(.idxrow) { background: rgba(255,255,255,0.015); }
+tbody tr.step1row {
+  background: rgba(245,158,11,0.08) !important;
+  border-left: 2px solid var(--warn);
+}
+tbody tr:nth-child(even):not(.idxrow):not(.step1row) { background: rgba(255,255,255,0.015); }
 tbody tr:hover { background: var(--surface2); }
 
 td {
@@ -286,20 +334,20 @@ td {
 }
 td:last-child { border-right: none; }
 
-.idx { text-align: center; color: var(--muted); font-size: 10px; font-weight: 500; }
+.idx { text-align: center; color: var(--muted); font-size: 9.5px; font-weight: 500; }
 
 .ci {
   background: transparent; border: 1px solid transparent;
   border-radius: 2px;
   color: var(--text); font-family: var(--mono);
   width: 100%; height: 26px; outline: none; padding: 0 2px;
-  font-size: 12px; font-variant-numeric: tabular-nums;
+  font-size: 11.5px; font-variant-numeric: tabular-nums;
   transition: background .12s, border-color .12s;
 }
 .ci[type=number] { text-align: right; }
 .ci.text-center { text-align: center; }
 .ci:focus { background: var(--adim); border-color: var(--accent); color: #fff; }
-.ci::placeholder { color: var(--muted); opacity: 0.6; font-size: 10.5px; }
+.ci::placeholder { color: var(--muted); opacity: 0.5; font-size: 10px; }
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type=number] { -moz-appearance: textfield; }
@@ -311,7 +359,7 @@ body.velmode .direct-col { display: none !important; }
 /* result cells */
 .rd {
   display: block; text-align: right;
-  font-weight: 700; font-size: 11.5px;
+  font-weight: 700; font-size: 11px;
   font-variant-numeric: tabular-nums;
   padding: 0 1px;
   overflow: hidden;
@@ -334,10 +382,13 @@ body.velmode .direct-col { display: none !important; }
 }
 .target-val {
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 11px;
   color: #93c5fd;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
+}
+.target-val.step-target {
+  color: #fbbf24;
 }
 .action-tag {
   font-size: 7.5px;
@@ -351,44 +402,45 @@ body.velmode .direct-col { display: none !important; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.tag-step { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); font-weight: 700; }
 .tag-set  { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.28); }
 .tag-ok   { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.28); }
 .tag-idx  { background: #1e3a8a; color: #dbeafe; border: 1px solid #3b82f6; }
 
 .idxtag {
   display: inline-block;
-  font-size: 7.5px; font-weight: 700; background: var(--accent); color: #ffffff;
+  font-size: 7px; font-weight: 700; background: var(--accent); color: #ffffff;
   padding: 0 2px; border-radius: 2px; margin-left: 1px; vertical-align: 1px;
 }
 
 .db {
-  background: none; border: none; cursor: pointer; color: var(--muted); font-size: 15px;
+  background: none; border: none; cursor: pointer; color: var(--muted); font-size: 14px;
   width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
   touch-action: manipulation; transition: color .12s;
 }
 .db:hover { color: var(--danger); }
 
 .empty-row td {
-  text-align: center; color: var(--muted); font-size: 11.5px;
-  padding: 30px 0; border-right: none;
+  text-align: center; color: var(--muted); font-size: 11px;
+  padding: 24px 0; border-right: none;
 }
 
 tfoot td {
-  padding: 6px; background: var(--surface);
+  padding: 5px; background: var(--surface);
   border-top: 1px solid var(--border2); border-right: none;
 }
 
 /* ── SUMMARY BAR ── */
 .sumbar {
   flex-shrink: 0; background: var(--surface); border-top: 1px solid var(--border);
-  padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
-  max-height: 90px; overflow-y: auto;
+  padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 3px; align-items: center;
+  max-height: 80px; overflow-y: auto;
 }
-.sum-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 2px; font-weight: 700; }
+.sum-lbl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 2px; font-weight: 700; }
 .chip {
   display: inline-flex; align-items: center; gap: 3px;
-  padding: 2px 5px; border-radius: 3px;
-  font-size: 10px; font-weight: 500; white-space: nowrap;
+  padding: 2px 4px; border-radius: 3px;
+  font-size: 9.5px; font-weight: 500; white-space: nowrap;
   border: 1px solid transparent;
 }
 .chip-fan  { background: var(--adim); border-color: #2a4a8a; color: #93c5fd; }
@@ -400,8 +452,8 @@ tfoot td {
 
 /* ── BUTTONS ── */
 .btn {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  padding: 3px 6px; border-radius: 3px;
+  font-family: var(--mono); font-size: 9.5px; font-weight: 600;
+  padding: 3px 5px; border-radius: 3px;
   border: 1px solid var(--border2); cursor: pointer;
   background: var(--surface2); color: var(--dim);
   white-space: nowrap; touch-action: manipulation;
@@ -412,9 +464,9 @@ tfoot td {
 .btn:active { transform: translateY(1px); }
 .btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.p:hover { background: var(--accent-hov); border-color: var(--accent-hov); }
-.btn.d { color: var(--danger); border-color: transparent; background: transparent; padding: 3px 5px; }
+.btn.d { color: var(--danger); border-color: transparent; background: transparent; padding: 2px 4px; }
 .btn.d:hover { background: rgba(239,68,68,0.12); color: #f87171; }
-.btn.sm { padding: 1px 4px; font-size: 9px; }
+.btn.sm { padding: 1px 3px; font-size: 8.5px; }
 
 /* ── SCROLLBARS ── */
 ::-webkit-scrollbar { width: 3px; height: 3px; }
@@ -426,12 +478,7 @@ tfoot td {
   .statsbar { grid-template-columns: repeat(2, 1fr); }
   .stat { border-bottom: 1px solid var(--border); }
   .stat:nth-child(2) { border-right: none; }
-  .topbar { height: 38px; padding: 0 6px; }
-  .brand { font-size: 12px; }
   .brand-sub { display: none; }
-  .sb-field { padding: 0 4px; }
-  .tg-wrap { padding: 0 4px; }
-  .top-actions .btn { padding: 2px 5px; font-size: 9px; }
 }
 
 @media print {
@@ -458,7 +505,7 @@ tfoot td {
     </div>
     <div class="top-actions">
       <button class="btn" onclick="exportCSV()" title="Export CSV Report">⬇ CSV</button>
-      <button class="btn" onclick="exportJSON()" title="Export JSON File (Save / Backup)">⬇ JSON</button>
+      <button class="btn" onclick="exportJSON()" title="Export JSON File">⬇ JSON</button>
       <button class="btn" onclick="triggerJSONImport()" title="Import JSON File">⬆ JSON</button>
       <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;" onchange="handleJSONImport(event)">
       <button class="btn" onclick="window.print()" title="Print / PDF Report">⎙</button>
@@ -466,46 +513,48 @@ tfoot td {
     </div>
   </div>
 
-  <!-- SETTINGS BAR -->
+  <!-- SETTINGS BAR (2-row flexible wrap on mobile) -->
   <div class="settingsbar">
-    <div class="sb-field">
-      <span class="sb-label">System</span>
-      <input class="sb-input sys" id="fanName" type="text" placeholder="AHU-01" oninput="onSysName()">
-    </div>
-    <div class="sb-field">
-      <span class="sb-label">Fan%</span>
-      <input class="sb-input spd" id="fanSpeed" type="number" min="0" max="100" value="50" inputmode="numeric" oninput="recalc()">
-    </div>
-    <div class="rec-box" title="Recommended fan speed after proportional balancing to meet 100% design flow">
-      <span class="rec-label">Bal Spd</span>
-      <span class="rec-val" id="recSpeed">—</span>
-    </div>
-    <label class="tg-wrap" title="Velocity Mode: measure in velocity (m/s) with duct sizes">
-      <input type="checkbox" id="useVel" onchange="onModeToggle()">
-      <div class="pill"></div>
-      <span class="tg-lbl">Vel</span>
-    </label>
-
-    <!-- Velocity Mode Global Default Duct Setting -->
-    <div class="sb-field vel-setting" title="Default duct size for new grilles (e.g. 200 for ⌀200mm, or 300x200 for rectangular)">
-      <span class="sb-label">Duct</span>
-      <input class="sb-input duct" id="defaultDuct" type="text" placeholder="200" value="200" oninput="onDefaultDuctChange()">
-      <button class="btn sm" onclick="applyDefaultDuctToAll()" title="Apply default duct size to all grilles">All</button>
+    <div class="sb-group">
+      <div class="sb-field">
+        <span class="sb-label">Sys</span>
+        <input class="sb-input sys" id="fanName" type="text" placeholder="AHU-01" oninput="onSysName()">
+      </div>
+      <div class="sb-field">
+        <span class="sb-label">Fan%</span>
+        <input class="sb-input spd" id="fanSpeed" type="number" min="0" max="100" value="50" inputmode="numeric" oninput="recalc()">
+      </div>
+      <div class="rec-box" title="Recommended fan speed after proportional balancing to meet 100% design flow">
+        <span class="rec-label">Bal Spd</span>
+        <span class="rec-val" id="recSpeed">—</span>
+      </div>
+      <label class="tg-wrap" title="Velocity Mode: measure in velocity (m/s) with duct sizes">
+        <input type="checkbox" id="useVel" onchange="onModeToggle()">
+        <div class="pill"></div>
+        <span class="tg-lbl">Vel</span>
+      </label>
     </div>
 
-    <!-- Correction Factor / Hood Factor -->
-    <label class="tg-wrap" title="Correction Factor (K-Factor)">
-      <input type="checkbox" id="useCF" onchange="onCFToggle()">
-      <div class="pill"></div>
-      <span class="tg-lbl">CF</span>
-    </label>
-    <div class="sb-field" id="cfField" style="display: none;">
-      <span class="sb-label">CF</span>
-      <input class="sb-input cf" id="cfVal" type="number" min="0.01" max="10" step="0.01" value="1.0" inputmode="decimal" oninput="recalc()">
-    </div>
+    <div class="sb-group">
+      <!-- Velocity Mode Global Default Duct Setting -->
+      <div class="sb-field vel-setting" title="Default duct size for new grilles (e.g. 200 for ⌀200mm, or 300x200 for rectangular)">
+        <span class="sb-label">Duct</span>
+        <input class="sb-input duct" id="defaultDuct" type="text" placeholder="200" value="200" oninput="onDefaultDuctChange()">
+        <button class="btn sm" onclick="applyDefaultDuctToAll()" title="Apply default duct size to all grilles">All</button>
+      </div>
 
-    <div class="sb-field" style="margin-left:auto; border-right:none; border-left:1px solid var(--border)">
-      <button class="btn p" onclick="addRow()">+ Row</button>
+      <!-- Correction Factor / Hood Factor -->
+      <label class="tg-wrap" title="Correction Factor (K-Factor)">
+        <input type="checkbox" id="useCF" onchange="onCFToggle()">
+        <div class="pill"></div>
+        <span class="tg-lbl">CF</span>
+      </label>
+      <div class="sb-field" id="cfField" style="display: none;">
+        <span class="sb-label">CF</span>
+        <input class="sb-input cf" id="cfVal" type="number" min="0.01" max="10" step="0.01" value="1.0" inputmode="decimal" oninput="recalc()">
+      </div>
+
+      <button class="btn p" onclick="addRow()" style="margin-left:auto">+ Row</button>
       <button class="btn" onclick="toggleSort()" id="sortBtn" title="Sort Grilles">↕</button>
     </div>
   </div>
@@ -532,10 +581,17 @@ tfoot td {
 
   <!-- SMART BALANCING ADVISOR BANNER -->
   <div class="advisor-bar" id="advisorBar">
-    <div class="advisor-content">
-      <span class="advisor-badge">Smart Guide</span>
-      <span class="advisor-text" id="advisorText">Enter Design & Measured readings to calculate proportional targets</span>
+    <div class="advisor-header">
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span class="advisor-badge">Smart Guide</span>
+        <span style="font-size:10px; color:#93c5fd; font-weight:600;" id="advisorTitle">Balancing Sequence</span>
+      </div>
+      <button class="advisor-plan-btn" id="togglePlanBtn" onclick="toggleRoadmap()" style="display:none;">View Plan (0)</button>
     </div>
+    <div class="advisor-text" id="advisorText">
+      Enter Design & Measured readings to calculate step-by-step balancing targets.
+    </div>
+    <div class="roadmap-box" id="roadmapBox"></div>
   </div>
 
   <!-- TABLE -->
@@ -581,6 +637,7 @@ tfoot td {
 let rowCount = 0;
 let rowsData = []; // Array of objects: { id, name, req, cur, duct, vel }
 let sortMode = 0;  // 0: default order, 1: name asc, 2: pct asc (index first)
+let roadmapOpen = false;
 
 // ── UTILITIES ─────────────────────────────────────────
 function fmt(n) {
@@ -596,7 +653,6 @@ function esc(s) {
 }
 
 // Duct string parser -> area in m²
-// Supports: "200", "200mm", "⌀200", "d200", "300x200", "300*200", "300X200"
 function parseDuctArea(str) {
   if (!str) return null;
   const s = String(str).trim().toLowerCase().replace(/[⌀ø"'\smm]/g, '');
@@ -632,7 +688,6 @@ function onModeToggle() {
   document.getElementById('th-vel').textContent = 'Act m/s';
   document.getElementById('th-target').textContent = vel ? 'Tgt m/s' : 'Tgt L/s';
 
-  // Dynamically update each row's inputs based on the active mode
   rowsData.forEach(row => updateRowInputs(row));
   recalc();
 }
@@ -663,6 +718,14 @@ function applyDefaultDuctToAll() {
     updateRowInputs(r);
   });
   recalc();
+}
+
+function toggleRoadmap() {
+  roadmapOpen = !roadmapOpen;
+  const box = document.getElementById('roadmapBox');
+  if (box) box.classList.toggle('open', roadmapOpen);
+  const btn = document.getElementById('togglePlanBtn');
+  if (btn) btn.textContent = roadmapOpen ? 'Hide Plan' : `View Plan (${currentStepsCount})`;
 }
 
 // ── CELL INPUT HANDLERS & FULL BIDIRECTIONAL SYNC ───────
@@ -1001,7 +1064,94 @@ function getRowPct(row, velMode, cf) {
   return getRowCalculations(row, velMode, cf).pct;
 }
 
-// ── RECALCULATE (Multiple Index Support & Flow Redistribution) ────────
+// ── MULTI-STEP PROPORTIONAL SEQUENTIAL BALANCING SOLVER ──
+function solveFullBalancingRoadmap(calculatedRows, velMode) {
+  const valid = calculatedRows.filter(r => r.pct !== null && r.row.req > 0 && r.actualFlow > 0);
+  if (valid.length < 2) return null;
+
+  let state = valid.map(r => ({
+    id: r.row.id,
+    name: r.row.name || `G${rowsData.findIndex(row => row.id === r.row.id) + 1}`,
+    req: r.row.req,
+    cur: r.actualFlow,
+    duct: r.row.duct,
+    ratio: r.actualFlow / r.row.req
+  }));
+
+  const minRatio = Math.min(...state.map(g => g.ratio));
+  const indexGroup = state.filter(g => g.ratio <= minRatio + 0.015);
+  const indexIds = new Set(indexGroup.map(g => g.id));
+  const indexNames = indexGroup.map(g => g.name).join(' & ');
+
+  const steps = [];
+  let balancedGroup = [...indexGroup];
+  let unthrottled = state.filter(g => !indexIds.has(g.id));
+
+  let stepNum = 1;
+  while (unthrottled.length > 0) {
+    unthrottled.sort((a, b) => b.ratio - a.ratio);
+    const targetGrille = unthrottled[0];
+
+    const currentGroupRatio = balancedGroup[0].ratio;
+    if (Math.abs(targetGrille.ratio - currentGroupRatio) <= 0.03) {
+      break;
+    }
+
+    const totalCurrentFlow = state.reduce((sum, g) => sum + g.cur, 0);
+    const qHigh = targetGrille.cur;
+    const dHigh = targetGrille.req;
+    const qRem = totalCurrentFlow - qHigh;
+
+    const bgTotalFlow = balancedGroup.reduce((sum, g) => sum + g.cur, 0);
+    const bgTotalDesign = balancedGroup.reduce((sum, g) => sum + g.req, 0);
+
+    const fGroup = bgTotalFlow / qRem;
+    const x = (qHigh * bgTotalDesign - bgTotalFlow * dHigh) / (bgTotalDesign + dHigh * fGroup);
+
+    if (x > 0 && x < qHigh) {
+      const stepTargetFlow = qHigh - x;
+      const newRatio = stepTargetFlow / dHigh;
+
+      targetGrille.cur = stepTargetFlow;
+      targetGrille.ratio = newRatio;
+
+      state.forEach(g => {
+        if (g.id !== targetGrille.id) {
+          const share = g.cur / qRem;
+          g.cur += x * share;
+          g.ratio = g.cur / g.req;
+        }
+      });
+
+      balancedGroup.push(targetGrille);
+      unthrottled = unthrottled.filter(g => g.id !== targetGrille.id);
+
+      const area = parseDuctArea(targetGrille.duct);
+      const stepTargetVel = (area && area > 0) ? (stepTargetFlow / (1000 * area)) : null;
+
+      steps.push({
+        stepNum: stepNum++,
+        grilleId: targetGrille.id,
+        grilleName: targetGrille.name,
+        fromFlow: qHigh,
+        fromRatio: Math.round(qHigh / dHigh * 100),
+        targetFlow: stepTargetFlow,
+        targetVel: stepTargetVel,
+        targetRatio: Math.round(newRatio * 100),
+        indexRatio: Math.round(state.find(g => g.id === indexGroup[0].id).ratio * 100),
+        cutFlow: x
+      });
+    } else {
+      break;
+    }
+  }
+
+  return { indexNames, minPct: Math.round(minRatio * 100), steps, finalState: state };
+}
+
+let currentStepsCount = 0;
+
+// ── RECALCULATE ─────────────────────────────────────────
 function recalc() {
   const useCF = document.getElementById('useCF').checked;
   const cf = useCF ? (parseFloat(document.getElementById('cfVal').value) || 1) : 1;
@@ -1075,49 +1225,10 @@ function recalc() {
     rsEl.title = '';
   }
 
-  // Step-by-Step Redistribution Physics for Highest Grille vs Index Group
-  let stepAdvice = null;
-  if (minPct !== null && highestRow && !indexIds.has(highestRow.id) && highestRow.pct > minPct + 5) {
-    const qHigh = highestRow.actualFlow;
-    const dHigh = highestRow.req;
-    const qRem = totalActual - qHigh;
-
-    const idxTotalFlow = calculatedRows
-      .filter(r => indexIds.has(r.row.id))
-      .reduce((sum, r) => sum + (r.actualFlow || 0), 0);
-    const idxTotalDesign = calculatedRows
-      .filter(r => indexIds.has(r.row.id))
-      .reduce((sum, r) => sum + (r.row.req || 0), 0);
-
-    if (qRem > 0 && idxTotalDesign > 0 && dHigh > 0) {
-      const fIdx = idxTotalFlow / qRem;
-      const x = (qHigh * idxTotalDesign - idxTotalFlow * dHigh) / (idxTotalDesign + dHigh * fIdx);
-
-      if (x > 0 && x < qHigh) {
-        const stepTargetFlow = qHigh - x;
-        const stepNewIdxRatio = (idxTotalFlow + (x * fIdx)) / idxTotalDesign;
-        const stepTargetPct = (stepTargetFlow / dHigh) * 100;
-        const areaHigh = parseDuctArea(highestRow.duct);
-        const stepTargetVel = (areaHigh && areaHigh > 0) ? (stepTargetFlow / (1000 * areaHigh)) : null;
-
-        const idxNames = indexRows.map(r => r.name || `G${rowsData.findIndex(row => row.id === r.id) + 1}`).join(' & ');
-
-        stepAdvice = {
-          highName: highestRow.name || `G${rowsData.findIndex(r => r.id === highestRow.id) + 1}`,
-          highCurrentPct: Math.round(highestRow.pct),
-          highCurrentFlow: qHigh,
-          targetFlow: stepTargetFlow,
-          targetVel: stepTargetVel,
-          targetPct: Math.round(stepTargetPct),
-          idxNames: idxNames,
-          idxCount: indexRows.length,
-          idxCurrentPct: Math.round(minPct),
-          idxNewPct: Math.round(stepNewIdxRatio * 100),
-          cutFlow: x
-        };
-      }
-    }
-  }
+  // Run full sequential balancing roadmap
+  const roadmap = solveFullBalancingRoadmap(calculatedRows, velMode);
+  const step1 = roadmap && roadmap.steps && roadmap.steps.length > 0 ? roadmap.steps[0] : null;
+  const step1Id = step1 ? step1.grilleId : null;
 
   // Update row UI elements
   calculatedRows.forEach(({ row, actualFlow, pct }) => {
@@ -1125,56 +1236,60 @@ function recalc() {
     const targetEl = document.getElementById('rtarget-' + row.id);
     const pctEl = document.getElementById('rpct-' + row.id);
     const isIndex = indexIds.has(row.id);
+    const isStep1 = step1Id && row.id === step1Id;
 
-    if (rowEl) rowEl.classList.toggle('idxrow', !!isIndex);
+    if (rowEl) {
+      rowEl.classList.toggle('idxrow', !!isIndex);
+      rowEl.classList.toggle('step1row', !!isStep1);
+    }
 
     // Target Column & Recommended Total Reading
     if (targetEl) {
       if (row.req !== null && targetRatio !== null) {
-        const rowTargetFlow = row.req * targetRatio;
         const area = parseDuctArea(row.duct);
-        const rowTargetVel = (area && area > 0) ? (rowTargetFlow / (1000 * area)) : null;
 
-        let mainDisplay = '';
-        let badgeText = '';
-        let badgeClass = 'tag-set';
+        if (isIndex) {
+          // Index terminal stays 100% open, will rise to target
+          const rowTargetFlow = row.req * targetRatio;
+          const rowTargetVel = (area && area > 0) ? (rowTargetFlow / (1000 * area)) : null;
+          const disp = velMode ? (rowTargetVel ? `${fmtDec(rowTargetVel)}` : `${fmt(rowTargetFlow)}`) : `${fmt(rowTargetFlow)}`;
 
-        if (velMode) {
-          mainDisplay = rowTargetVel ? `${fmtDec(rowTargetVel)}` : `${fmt(rowTargetFlow)}`;
+          targetEl.innerHTML = `
+            <span class="target-val">${disp}</span>
+            <span class="action-tag tag-idx">100% OPEN</span>
+          `;
+        } else if (isStep1) {
+          // This is the active Step 1 priority grille to throttle!
+          const stepVal = velMode
+            ? (step1.targetVel ? `${fmtDec(step1.targetVel)}` : `${fmt(step1.targetFlow)}`)
+            : `${fmt(step1.targetFlow)}`;
 
-          if (isIndex) {
-            badgeText = '100% OPEN';
-            badgeClass = 'tag-idx';
-          } else if (actualFlow !== null) {
-            const diffPct = pct - targetPct;
-            if (Math.abs(diffPct) <= 5) {
-              badgeText = '✓ Balanced';
-              badgeClass = 'tag-ok';
-            } else {
-              badgeText = rowTargetVel ? `Set ${fmtDec(rowTargetVel)}` : `Set ${fmt(rowTargetFlow)}`;
-            }
-          }
+          targetEl.innerHTML = `
+            <span class="target-val step-target">${stepVal}</span>
+            <span class="action-tag tag-step">👉 Step 1: Set ${stepVal}</span>
+          `;
         } else {
-          mainDisplay = `${fmt(rowTargetFlow)}`;
+          // Final balanced target
+          const rowTargetFlow = row.req * targetRatio;
+          const rowTargetVel = (area && area > 0) ? (rowTargetFlow / (1000 * area)) : null;
+          const disp = velMode ? (rowTargetVel ? `${fmtDec(rowTargetVel)}` : `${fmt(rowTargetFlow)}`) : `${fmt(rowTargetFlow)}`;
 
-          if (isIndex) {
-            badgeText = '100% OPEN';
-            badgeClass = 'tag-idx';
-          } else if (actualFlow !== null) {
+          let badgeText = `Tgt ${disp}`;
+          let badgeClass = 'tag-set';
+
+          if (actualFlow !== null) {
             const diffPct = pct - targetPct;
             if (Math.abs(diffPct) <= 5) {
               badgeText = '✓ Balanced';
               badgeClass = 'tag-ok';
-            } else {
-              badgeText = `Set ${fmt(rowTargetFlow)}`;
             }
           }
-        }
 
-        targetEl.innerHTML = `
-          <span class="target-val">${mainDisplay}</span>
-          ${badgeText ? `<span class="action-tag ${badgeClass}">${badgeText}</span>` : ''}
-        `;
+          targetEl.innerHTML = `
+            <span class="target-val">${disp}</span>
+            <span class="action-tag ${badgeClass}">${badgeText}</span>
+          `;
+        }
       } else {
         targetEl.innerHTML = `<span class="target-val">—</span><span class="action-tag">—</span>`;
       }
@@ -1226,38 +1341,82 @@ function recalc() {
     totalPctEl.className = 'sv';
   }
 
-  // Update Advisor Banner & Summary Bar
-  renderAdvisor(stepAdvice, indexRows, targetPct, validActualCount, n, velMode);
+  // Update Advisor Banner & Roadmap
+  renderAdvisor(roadmap, indexRows, targetPct, validActualCount, n, velMode);
   renderSummary(indexRows, minPct, curSpeed, balancedFanSpeed, targetPct, calculatedRows);
 
   saveState();
 }
 
-function renderAdvisor(stepAdvice, indexRows, targetPct, validCount, totalCount, velMode) {
+function renderAdvisor(roadmap, indexRows, targetPct, validCount, totalCount, velMode) {
   const advisorText = document.getElementById('advisorText');
+  const planBtn = document.getElementById('togglePlanBtn');
+  const roadmapBox = document.getElementById('roadmapBox');
   if (!advisorText) return;
 
   if (totalCount === 0 || validCount === 0) {
-    advisorText.innerHTML = 'Enter Design & Measured readings to calculate targets.';
+    advisorText.innerHTML = 'Enter Design & Measured readings to calculate sequential balancing targets.';
+    if (planBtn) planBtn.style.display = 'none';
+    if (roadmapBox) roadmapBox.innerHTML = '';
     return;
   }
 
-  if (stepAdvice) {
-    const targetFormatted = velMode && stepAdvice.targetVel
-      ? `<strong>${fmtDec(stepAdvice.targetVel)} m/s</strong>`
-      : `<strong>${fmt(stepAdvice.targetFlow)} L/s</strong>`;
+  if (roadmap && roadmap.steps && roadmap.steps.length > 0) {
+    currentStepsCount = roadmap.steps.length;
+    const step1 = roadmap.steps[0];
+    const targetFormatted = velMode && step1.targetVel
+      ? `<strong>${fmtDec(step1.targetVel)} m/s</strong>`
+      : `<strong>${fmt(step1.targetFlow)} L/s</strong>`;
 
-    const idxLabel = stepAdvice.idxCount > 1 ? `Idx (${esc(stepAdvice.idxNames)})` : `Idx (${esc(stepAdvice.idxNames)})`;
+    const idxNames = esc(roadmap.indexNames);
 
     advisorText.innerHTML = `
-      👉 <strong>Next:</strong> Throttle <strong>${esc(stepAdvice.highName)}</strong> (${stepAdvice.highCurrentPct}%) to <strong>${targetFormatted}</strong>. ${idxLabel} rises <strong>${stepAdvice.idxCurrentPct}% → ${stepAdvice.idxNewPct}%</strong>.
+      👉 <strong>Step 1:</strong> Throttle <strong>${esc(step1.grilleName)}</strong> (${step1.fromRatio}%) down to <strong>Set Reading: ${targetFormatted}</strong> (${step1.targetRatio}%).
+      Airflow shifts: Index <strong>${idxNames}</strong> rises from <strong>${step1.fromRatio > step1.targetRatio ? `${roadmap.minPct}% → ${step1.indexRatio}%` : `${roadmap.minPct}%`}</strong>.
     `;
+
+    if (planBtn) {
+      planBtn.style.display = 'inline-block';
+      planBtn.textContent = roadmapOpen ? 'Hide Plan' : `View Plan (${roadmap.steps.length} Steps)`;
+    }
+
+    if (roadmapBox) {
+      let html = `
+        <div class="roadmap-step" style="color:#93c5fd;">
+          <span class="step-num" style="background:#1e3a8a; color:#dbeafe;">IDX</span>
+          <span><strong>Keep Index (${idxNames}) 100% WIDE OPEN</strong> (starts @ ${roadmap.minPct}%)</span>
+        </div>
+      `;
+
+      roadmap.steps.forEach(s => {
+        const tgt = velMode && s.targetVel ? `${fmtDec(s.targetVel)} m/s` : `${fmt(s.targetFlow)} L/s`;
+        html += `
+          <div class="roadmap-step">
+            <span class="step-num">Step ${s.stepNum}</span>
+            <span>Throttle <strong>${esc(s.grilleName)}</strong> (${s.fromRatio}%) → Set <strong>${tgt}</strong> (${s.targetRatio}%). Index rises to ${s.indexRatio}%.</span>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="roadmap-step" style="color:#86efac; border-top:1px solid rgba(34,197,94,0.2); padding-top:4px;">
+          <span class="step-num" style="background:#0c2e18; color:#86efac;">FINAL</span>
+          <span>All grilles in balance @ ~${Math.round(targetPct)}%. Set fan speed to reach 100% design flow.</span>
+        </div>
+      `;
+      roadmapBox.innerHTML = html;
+    }
+
   } else if (indexRows.length > 0 && targetPct) {
+    if (planBtn) planBtn.style.display = 'none';
+    if (roadmapBox) roadmapBox.innerHTML = '';
     advisorText.innerHTML = `
-      ✓ <strong>Balanced!</strong> All dampers matched to ~${Math.round(targetPct)}%. Adjust fan speed to 100%.
+      ✓ <strong>Proportionally Balanced!</strong> All dampers matched to ~${Math.round(targetPct)}%. Adjust fan speed to meet 100% design flow across all grilles.
     `;
   } else {
-    advisorText.innerHTML = 'Enter readings on all grilles to determine index run and flow redistribution.';
+    if (planBtn) planBtn.style.display = 'none';
+    if (roadmapBox) roadmapBox.innerHTML = '';
+    advisorText.innerHTML = 'Enter readings on all grilles to determine index run and flow redistribution roadmap.';
   }
 }
 
@@ -1281,7 +1440,7 @@ function renderSummary(indexRows, minPct, curSpeed, balancedFanSpeed, targetPct,
   bar.innerHTML += `<span class="chip chip-idx">${idxLabel} @ ${Math.round(minPct)}% (100% Open)</span>`;
 
   if (targetPct !== null) {
-    bar.innerHTML += `<span class="chip chip-smart">📊 Target: ${Math.round(targetPct)}%</span>`;
+    bar.innerHTML += `<span class="chip chip-smart">📊 Balanced: ${Math.round(targetPct)}%</span>`;
   }
 
   if (curSpeed > 0 && balancedFanSpeed > 0) {
